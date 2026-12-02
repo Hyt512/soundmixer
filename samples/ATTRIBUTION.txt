@@ -1,0 +1,14 @@
+Instrument samples from tonejs-instruments, curated and edited by nbrosowsky.
+Source: https://github.com/nbrosowsky/tonejs-instruments/tree/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5
+Sample license stated by the project: Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+Upstream sample credits:
+- VSO2 (Versilian Studios): piano, violin, flute, harp and xylophone.
+- Freesound, flcellogrl (real-cello-notes): cello.
+- University of Iowa Musical Instrument Samples: acoustic guitar.
+- Clarinet: the upstream credits file does not specify a separate source.
+https://github.com/nbrosowsky/tonejs-instruments/blob/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/sample-source-info.txt
+
+This site includes a subset of the original MP3 files, unchanged on disk.
+Playback adjusts pitch, note duration and gain according to the arrangement.

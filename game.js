@@ -3,14 +3,14 @@
 const scenes = ["睡前放松", "安静阅读", "午后休息", "独处时", "自定场景"];
 const hints = ["节奏慢一些", "想要更明亮的音色", "想要柔和绵长的声音", "希望重拍更明显", "想听到轻盈的拨弦", "希望伴奏低音轻一些", "想要平稳均匀的律动"];
 const instruments = {
-  piano: ["钢琴", [1, .36, .16, .07], .008, .28],
-  violin: ["小提琴", [1, .48, .36, .25, .17], .075, .19],
-  flute: ["长笛", [1, .13, .06], .055, .13],
-  clarinet: ["单簧管", [1, 0, .5, 0, .22], .045, .15],
-  cello: ["大提琴", [1, .58, .19, .12], .085, .19],
-  harp: ["竖琴", [1, .29, .20, .07], .012, .39],
-  guitar: ["木吉他", [1, .62, .28, .10], .012, .22],
-  marimba: ["马林巴", [1, 0, 0, .24], .004, .11]
+  piano: ["钢琴", "piano", "C3 G3 C4 G4 C5 G5 C6 G6"],
+  violin: ["小提琴", "violin", "G3 C4 G4 C5 G5 C6"],
+  flute: ["长笛", "flute", "C4 E4 A4 C5 E5 A5 C6"],
+  clarinet: ["单簧管", "clarinet", "D3 As3 D4 As4 D5 As5 D6"],
+  cello: ["大提琴", "cello", "C3 G3 C4 G4 C5"],
+  harp: ["竖琴", "harp", "C3 G3 D4 A4 C5 G5 D6"],
+  guitar: ["木吉他", "guitar-acoustic", "C3 G3 C4 G4 C5 D5"],
+  xylophone: ["木琴", "xylophone", "G4 C5 G5 C6 G6"]
 };
 const labels = ["写需求卡", "调配两版", "盲听选择", "一起拆封"];
 const key = "cow-duet-v1";
@@ -29,6 +29,11 @@ try {
   if (saved?.round && Array.isArray(saved.history)) data = saved;
 } catch {}
 let round = data.round;
+if (round.step !== "result") {
+  for (const mix of Object.values(round.mix)) {
+    if (mix.instrument === "marimba") mix.instrument = "xylophone";
+  }
+}
 const stage = document.querySelector("#stage");
 const archive = document.querySelector("#archive");
 const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -87,7 +92,7 @@ function result(r) {
     <div class="grid">${["A","B"].map(id=>{
       const m = r.mix[id];
       return `<article class="card"><h3>版本 ${id} · 试听 ${r.order.indexOf(id)+1}</h3>
-      <p>${instruments[m.instrument][0]} · ${m.bpm} BPM · ${m.meter}/4<br>重拍 ${m.accent}% · 低音 ${m.bass}%</p></article>`;
+      <p>${(instruments[m.instrument]?.[0] ?? "马林巴")} · ${m.bpm} BPM · ${m.meter}/4<br>重拍 ${m.accent}% · 低音 ${m.bass}%</p></article>`;
     }).join("")}</div>
     <div class="grid"><article class="card"><h3>调配员选了版本 ${r.mixer}</h3><p class="reason">${escape(r.mixerReason)}</p></article>
     <article class="card"><h3>聆听者选了版本 ${listener}</h3><p class="reason">${escape(r.listenerReason)}</p></article></div>
@@ -186,6 +191,7 @@ stage.addEventListener("submit", event => {
     move("toListener");
   } else if (round.step === "listen") {
     if (!round.listenerReason.trim()) return warn("请写下你更喜欢这版的理由。");
+    round.timbreSource = "tonejs-instruments";
     round.completedAt = new Date().toISOString();
     data.history.unshift({...structuredClone(round), step:"result", piece:trackFor(round).title});
     if (!move("result")) data.history.shift();
@@ -230,6 +236,7 @@ archive.addEventListener("click", event => {
 });
 
 let audio, master, playing, volumeLevel = 35;
+const sampleCache = new Map();
 let timers = [];
 function stopAudio() {
   timers.forEach(clearTimeout);
@@ -240,30 +247,43 @@ function stopAudio() {
     setTimeout(()=>bus.disconnect(),70);
     master = undefined;
   }
-  if (playing) playing.textContent = playing.dataset.label;
+  if (playing) playing.button.textContent = playing.label;
   playing = undefined;
   document.querySelectorAll(".drop").forEach(drop=>drop.remove());
 }
-function note(midi,time,duration,strength,instrument,bus) {
-  const [,partials,attack,release] = instruments[instrument];
-  const envelope = audio.createGain();
-  const peak = strength / partials.reduce((sum,n)=>sum+n,0);
-  envelope.gain.setValueAtTime(.0001,time);
-  envelope.gain.exponentialRampToValueAtTime(peak,time+attack);
-  envelope.gain.exponentialRampToValueAtTime(Math.max(.00011,peak*.44),time+attack+duration);
-  envelope.gain.exponentialRampToValueAtTime(.0001,time+attack+duration+release);
-  envelope.connect(bus);
-  const frequency = 440 * 2 ** ((midi-69)/12);
-  partials.forEach((amplitude,index)=>{
-    if (!amplitude) return;
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    gain.gain.value = amplitude;
-    oscillator.frequency.value = frequency*(index+1);
-    oscillator.connect(gain).connect(envelope);
-    oscillator.start(time);
-    oscillator.stop(time+attack+duration+release+.02);
+function loadSamples(instrument) {
+  if (sampleCache.has(instrument)) return sampleCache.get(instrument);
+  const [, folder, filenames] = instruments[instrument];
+  const pitchClasses = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const pending = Promise.all(filenames.split(" ").map(async name => {
+    const [, pitch, sharp, octave] = /^([A-G])(s?)([0-9])$/.exec(name);
+    const midi = 12*(Number(octave)+1)+pitchClasses[pitch]+Number(Boolean(sharp));
+    const response = await fetch(`samples/${folder}/${name}.mp3`);
+    if (!response.ok) throw new Error("Sample request failed");
+    return {midi, buffer:await audio.decodeAudioData(await response.arrayBuffer())};
+  })).catch(error => {
+    sampleCache.delete(instrument);
+    throw error;
   });
+  sampleCache.set(instrument,pending);
+  return pending;
+}
+function note(midi,time,duration,strength,samples,bus) {
+  const sample = samples.reduce((nearest,next) =>
+    Math.abs(next.midi-midi) < Math.abs(nearest.midi-midi) ? next : nearest);
+  const source = audio.createBufferSource();
+  const envelope = audio.createGain();
+  source.buffer = sample.buffer;
+  source.playbackRate.value = 2 ** ((midi-sample.midi)/12);
+  const end = time+duration;
+  const release = .15;
+  envelope.gain.setValueAtTime(0,time);
+  envelope.gain.linearRampToValueAtTime(strength,Math.min(time+.008,end));
+  envelope.gain.setValueAtTime(strength,end);
+  envelope.gain.linearRampToValueAtTime(0,end+release);
+  source.connect(envelope).connect(bus);
+  source.start(time);
+  source.stop(end+release);
 }
 function ripple(index) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -276,20 +296,24 @@ function ripple(index) {
   document.querySelector("#plate").append(drop);
 }
 async function play(button) {
-  const wasPlaying = playing === button;
+  const wasPlaying = playing?.button === button;
   stopAudio();
   if (wasPlaying) return;
-  button.dataset.label = button.textContent;
-  playing = button;
-  button.textContent = "停止试听";
+  const playback = {button, label:button.textContent};
+  playing = playback;
+  warn("");
+  button.textContent = "正在载入音色…";
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    const settings = {...round.mix[button.dataset.play]};
     await audio.resume();
-    if (playing !== button) return;
+    if (playing !== playback) return;
+    const samples = await loadSamples(settings.instrument);
+    if (playing !== playback) return;
+    button.textContent = "停止试听";
     master = audio.createGain();
     master.gain.value = volumeLevel/100*.24;
     master.connect(audio.destination);
-    const settings = {...round.mix[button.dataset.play]};
     const beat = 60/settings.bpm;
     const start = audio.currentTime+.08;
     const track = trackFor(round);
@@ -297,7 +321,7 @@ async function play(button) {
     let elapsed = 0;
     for (const [bass, pitches] of track.bars) {
       const barLength = pitches.length * stepDuration;
-      if (settings.bass > 0) note(bass, start+elapsed, barLength*.78, settings.bass/100*.37, settings.instrument, master);
+      if (settings.bass > 0) note(bass, start+elapsed, barLength*.78, settings.bass/100*.37, samples, master);
       pitches.forEach((pitch, step) => {
         if (pitch === null) return;
         const offset = elapsed + step*stepDuration;
@@ -307,16 +331,16 @@ async function play(button) {
         const next = pitches.findIndex((note, index) => index > step && note !== null);
         const duration = ((next === -1 ? pitches.length : next)-step)*stepDuration*.65;
         const strength = .25*(track.dynamics ?? 1)*(1+(strong?settings.accent/100:0))/pitchesAtStep.length;
-        for (const midi of pitchesAtStep) note(midi,start+offset,duration,strength,settings.instrument,master);
+        for (const midi of pitchesAtStep) note(midi,start+offset,duration,strength,samples,master);
         timers.push(setTimeout(()=>ripple(Math.round(offset/stepDuration)),80+offset*1000));
       });
       elapsed += barLength;
     }
     timers.push(setTimeout(stopAudio, (elapsed+.6)*1000));
   } catch {
-    if (playing === button) {
+    if (playing === playback) {
       stopAudio();
-      warn("当前浏览器无法播放，请重试或换一个浏览器。");
+      warn("音色载入或播放失败，请重新点击试听。");
     }
   }
 }
