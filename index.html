@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="选择一首曲子，为同一个场景调配两版声音并比较聆听偏好。">
+<title>声音调配</title>
+<link rel="stylesheet" href="style.css">
+<script src="tracks.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<header><a href="./" class="brand"><span>♩</span> 声音调配</a><button id="records" class="quiet">历史记录</button></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="plate" id="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><span>☾</span></div>
+<div class="hero-copy"><p class="eyebrow">双人协作</p><h1 id="title">声音调配</h1><p class="subtitle">选一首曲子，调两版声音，再一起比较。</p><div class="track"><span>♫</span><div><strong id="track-title"></strong><small id="track-description"></small></div></div></div>
+</section>
+<nav id="progress" aria-label="游戏进度"></nav>
+<section id="stage" aria-live="polite"></section>
+</main>
+<footer>声音参考 <a href="https://caipinzhe.github.io/echo-lab/" target="_blank" rel="noopener">Echo Lab</a><span>·</span>互动参考 <a href="https://annbutterfly.github.io/dew-garden/" target="_blank" rel="noopener">露间</a></footer>
+<dialog id="archive"><div class="dialog-head"><h2>历史记录</h2><button id="close" class="quiet" autofocus>关闭</button></div><div id="entries"></div></dialog>
+</body>
+</html>
