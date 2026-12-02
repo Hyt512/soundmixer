@@ -122,7 +122,7 @@ function render() {
       stage.innerHTML = handoff("请把设备交给调配员","需求卡已封好。换人后，由调配员打开。","我是调配员，打开需求卡");
       break;
     case "mix":
-      stage.innerHTML = heading("玩家二 · 调配员","为同一个场景调两版","BPM 决定每分钟有几拍，拍号决定每小节怎样分组。")
+      stage.innerHTML = heading("玩家二 · 调配员","为同一个场景调两版","试听时可直接调整参数。BPM 决定速度，拍号决定重拍分组。")
         + request(round) + form(`<div class="audio-settings">${volume()}<div class="grid">${mixCard("A")}${mixCard("B")}</div></div><div class="preferences">
         <fieldset><legend>你自己更喜欢哪版？</legend><div class="chips">${choices("mixer",versions,round.mixer)}</div></fieldset>
         <fieldset>${reason("mixerReason","你为什么喜欢这版？",round.mixerReason)}</fieldset>
@@ -168,6 +168,12 @@ stage.addEventListener("input", ({target}) => {
   const [id, field] = target.name.split(".");
   if (field) {
     round.mix[id][field] = field === "instrument" ? target.value : Number(target.value);
+    if (playing?.id === id && playing.ready) {
+      if (field === "instrument") changeSamples(playing, target.value);
+      if (field === "bass" && playing.bassBus) {
+        playing.bassBus.gain.setTargetAtTime(Number(target.value)/100, audio.currentTime, .03);
+      }
+    }
     const output = document.querySelector(`#${id}-${field}`);
     if (output) output.textContent = target.value + target.dataset.suffix;
   } else if (id === "hints") {
@@ -237,10 +243,10 @@ archive.addEventListener("click", event => {
 
 let audio, master, playing, volumeLevel = 35;
 const sampleCache = new Map();
-let timers = [];
 function stopAudio() {
-  timers.forEach(clearTimeout);
-  timers = [];
+  clearInterval(playing?.scheduler);
+  clearTimeout(playing?.finish);
+  clearTimeout(playing?.rippleTimer);
   if (master) {
     const bus = master;
     bus.gain.setTargetAtTime(0,audio.currentTime,.012);
@@ -295,52 +301,89 @@ function ripple(index) {
   drop.addEventListener("animationend",()=>drop.remove(),{once:true});
   document.querySelector("#plate").append(drop);
 }
+function startPreview(playback) {
+  const track = trackFor(round);
+  const settings = round.mix[playback.id];
+  master = audio.createGain();
+  master.gain.value = volumeLevel/100*.24;
+  master.connect(audio.destination);
+  playback.bassBus = audio.createGain();
+  playback.bassBus.gain.value = settings.bass/100;
+  playback.bassBus.connect(master);
+  const steps = track.bars.flatMap(([bass,pitches]) => pitches.map((pitch, index) => {
+    const next = pitches.findIndex((note, later) => later > index && note !== null);
+    return {
+      bass: index === 0 ? bass : null,
+      barLength: pitches.length,
+      pitches: pitch === null ? [] : Array.isArray(pitch) ? pitch : [pitch],
+      length: (next === -1 ? pitches.length : next)-index
+    };
+  }));
+  let index = 0;
+  let lastBeat = audio.currentTime;
+  playback.scheduler = setInterval(() => {
+    const secondsPerStep = track.stepBeats * 60/settings.bpm;
+    const nextBeat = index === 0 ? lastBeat : lastBeat+secondsPerStep;
+    const now = audio.currentTime;
+    if (nextBeat > now+.045) return;
+    if (index === steps.length) {
+      clearInterval(playback.scheduler);
+      playback.finish = setTimeout(stopAudio, 600);
+      return;
+    }
+    const time = Math.max(now+.008,nextBeat);
+    const step = steps[index];
+    const {samples, bassBus} = playback;
+    if (step.bass !== null) {
+      note(step.bass,time,step.barLength*secondsPerStep*.78,.37,samples,bassBus);
+    }
+    if (step.pitches.length) {
+      const group = index*track.stepBeats/settings.meter;
+      const strong = Math.abs(group-Math.round(group)) < .001;
+      const strength = .25*(track.dynamics ?? 1)*(1+(strong?settings.accent/100:0))/step.pitches.length;
+      for (const midi of step.pitches) note(midi,time,step.length*secondsPerStep*.65,strength,samples,master);
+      const animationIndex = index;
+      playback.rippleTimer = setTimeout(()=>ripple(animationIndex), (time-now)*1000);
+    }
+    lastBeat = time;
+    index++;
+  }, 20);
+}
+async function changeSamples(playback, instrument) {
+  const request = Symbol();
+  playback.sampleRequest = request;
+  playback.button.textContent = playback.samples ? "停止试听（切换音色中…）" : "正在载入音色…";
+  try {
+    const samples = await loadSamples(instrument);
+    if (playing !== playback || playback.sampleRequest !== request) return;
+    playback.samples = samples;
+    if (!playback.scheduler) startPreview(playback);
+    playback.button.textContent = "停止试听";
+    warn("");
+  } catch {
+    if (playing !== playback || playback.sampleRequest !== request) return;
+    stopAudio();
+    warn("音色载入或播放失败，请重新点击试听。");
+  }
+}
 async function play(button) {
   const wasPlaying = playing?.button === button;
   stopAudio();
   if (wasPlaying) return;
-  const playback = {button, label:button.textContent};
+  const playback = {button, label:button.textContent, id:button.dataset.play};
   playing = playback;
   warn("");
   button.textContent = "正在载入音色…";
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    const settings = {...round.mix[button.dataset.play]};
     await audio.resume();
     if (playing !== playback) return;
-    const samples = await loadSamples(settings.instrument);
-    if (playing !== playback) return;
-    button.textContent = "停止试听";
-    master = audio.createGain();
-    master.gain.value = volumeLevel/100*.24;
-    master.connect(audio.destination);
-    const beat = 60/settings.bpm;
-    const start = audio.currentTime+.08;
-    const track = trackFor(round);
-    const stepDuration = track.stepBeats * beat;
-    let elapsed = 0;
-    for (const [bass, pitches] of track.bars) {
-      const barLength = pitches.length * stepDuration;
-      if (settings.bass > 0) note(bass, start+elapsed, barLength*.78, settings.bass/100*.37, samples, master);
-      pitches.forEach((pitch, step) => {
-        if (pitch === null) return;
-        const offset = elapsed + step*stepDuration;
-        const beatIndex = offset / beat;
-        const strong = Math.abs(beatIndex / settings.meter - Math.round(beatIndex / settings.meter)) < .001;
-        const pitchesAtStep = Array.isArray(pitch) ? pitch : [pitch];
-        const next = pitches.findIndex((note, index) => index > step && note !== null);
-        const duration = ((next === -1 ? pitches.length : next)-step)*stepDuration*.65;
-        const strength = .25*(track.dynamics ?? 1)*(1+(strong?settings.accent/100:0))/pitchesAtStep.length;
-        for (const midi of pitchesAtStep) note(midi,start+offset,duration,strength,samples,master);
-        timers.push(setTimeout(()=>ripple(Math.round(offset/stepDuration)),80+offset*1000));
-      });
-      elapsed += barLength;
-    }
-    timers.push(setTimeout(stopAudio, (elapsed+.6)*1000));
+    playback.ready = true;
+    await changeSamples(playback, round.mix[playback.id].instrument);
   } catch {
     if (playing === playback) {
       stopAudio();
-      warn("音色载入或播放失败，请重新点击试听。");
+      warn("无法开启音频，请重新点击试听。");
     }
   }
 }
