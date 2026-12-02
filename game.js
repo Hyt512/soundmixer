@@ -56,7 +56,7 @@ function heading(role, title, text) {
   return `<p class="role">${role}</p><h2>${title}</h2><p class="muted">${text}</p>`;
 }
 function request(r) {
-  return `<div class="request"><strong>${escape(sceneName(r))}</strong><div class="muted">${escape(trackFor(r).title)}</div><p class="reason">${escape([...r.hints, r.note].filter(Boolean).join("\n"))}</p></div>`;
+  return `<div class="request"><strong>${escape(sceneName(r))}</strong><div class="muted">${escape(trackFor(r).title)}</div><p class="reason">${escape([...r.hints, r.note].filter(Boolean).join(" · "))}</p></div>`;
 }
 function range(id, field, name, min, max, suffix) {
   const value = round.mix[id][field];
@@ -75,8 +75,8 @@ function mixCard(id) {
     <button type="button" class="quiet" data-play="${id}">试听版本 ${id}</button></section>`;
 }
 function volume() {
-  return `<label for="volume">试听音量 <output id="volume-value">${volumeLevel}%</output></label>
-    <input id="volume" type="range" min="0" max="100" value="${volumeLevel}"><p class="muted">从轻柔音量开始。再次点击试听按钮即可停止。</p>`;
+  return `<div class="volume-control"><label for="volume">试听音量 <output id="volume-value">${volumeLevel}%</output></label>
+    <input id="volume" type="range" min="0" max="100" value="${volumeLevel}"><p class="muted">从轻柔音量开始。再次点击试听按钮即可停止。</p></div>`;
 }
 function reason(name, label, value) {
   return `<label>${label}<textarea name="${name}" required maxlength="600">${escape(value)}</textarea></label>`;
@@ -96,6 +96,8 @@ function result(r) {
 function render() {
   stopAudio();
   showTrack();
+  stage.dataset.step = round.step;
+  stage.scrollTop = 0;
   const active = {request:0,toMixer:1,mix:1,toListener:2,listen:2,result:3}[round.step];
   document.querySelector("#progress").innerHTML = labels.map((name,index)=>`<span ${active===index?'aria-current="step"':""}>${name}</span>`).join("");
   const versions = [["A","版本 A"],["B","版本 B"]];
@@ -116,21 +118,21 @@ function render() {
       break;
     case "mix":
       stage.innerHTML = heading("玩家二 · 调配员","为同一个场景调两版","BPM 决定每分钟有几拍，拍号决定每小节怎样分组。")
-        + request(round) + form(`${volume()}<div class="grid">${mixCard("A")}${mixCard("B")}</div>
+        + request(round) + form(`<div class="audio-settings">${volume()}<div class="grid">${mixCard("A")}${mixCard("B")}</div></div><div class="preferences">
         <fieldset><legend>你自己更喜欢哪版？</legend><div class="chips">${choices("mixer",versions,round.mixer)}</div></fieldset>
         <fieldset>${reason("mixerReason","你为什么喜欢这版？",round.mixerReason)}</fieldset>
         <fieldset><legend>你猜聆听者会选哪版？</legend><div class="chips">${choices("guess",versions,round.guess)}</div></fieldset>
-        ${submit("封好选择，交给聆听者")}`);
+        ${submit("封好选择，交给聆听者")}</div>`);
       break;
     case "toListener":
       stage.innerHTML = handoff("请把设备交回给聆听者","调配员的选择、理由和猜测已封存。两版音乐会以随机顺序呈现。","我是聆听者，开始盲听");
       break;
     case "listen":
       stage.innerHTML = heading("玩家一 · 聆听者","听完两版，再选一次","按你原来的场景想象一下，哪版更适合此刻？") + request(round) + form(`
-        ${volume()}<div class="grid">${round.order.map((id,index)=>`<section class="card"><h3>试听 ${index+1}</h3>
-        <button type="button" class="quiet" data-play="${id}">播放试听 ${index+1}</button></section>`).join("")}</div>
+        <div class="audio-settings">${volume()}<div class="grid">${round.order.map((id,index)=>`<section class="card"><h3>试听 ${index+1}</h3>
+        <button type="button" class="quiet" data-play="${id}">播放试听 ${index+1}</button></section>`).join("")}</div></div><div class="preferences">
         <fieldset><legend>你更喜欢哪一版？</legend><div class="chips">${choices("listener",[["0","试听 1"],["1","试听 2"]],round.listener)}</div></fieldset>
-        ${reason("listenerReason","你为什么喜欢这版？",round.listenerReason)}${submit("保存选择，一起拆封")}`);
+        ${reason("listenerReason","你为什么喜欢这版？",round.listenerReason)}${submit("保存选择，一起拆封")}</div>`);
       break;
     case "result":
       stage.innerHTML = heading("两位玩家","一起拆封","看看自己的偏好、对伙伴的猜测和实际选择。") + result(round) +
