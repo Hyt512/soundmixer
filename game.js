@@ -107,11 +107,11 @@ function render() {
   switch(round.step) {
     case "request":
       stage.innerHTML = heading("玩家一 · 聆听者","设置聆听需求","选好曲目和场景，再给调配员留几条声音提示。") + form(`
-        <fieldset><label>曲目<select name="track">${options(Object.entries(tracks).map(([id,track])=>[id,track.title]),round.track ?? "moonlight")}</select></label></fieldset>
+        <div class="request-column"><fieldset><label>曲目<select name="track">${options(Object.entries(tracks).map(([id,track])=>[id,track.title]),round.track ?? "moonlight")}</select></label></fieldset>
         <fieldset><legend>聆听场景</legend><div class="chips">${choices("scene",scenes.map(scene=>[scene,scene]),round.scene)}</div>
-        <label id="custom" ${round.scene==="自定场景"?"":"hidden"}>你的场景<textarea name="customScene" maxlength="100">${escape(round.customScene)}</textarea></label></fieldset>
-        <fieldset><legend>声音提示 · 可多选</legend><div class="chips">${hints.map(hint=>`<label class="chip"><input type="checkbox" name="hints" value="${hint}" ${round.hints.includes(hint)?"checked":""}>${hint}</label>`).join("")}</div></fieldset>
-        <label>自己写一条提示<textarea name="note" maxlength="600" placeholder="例如，希望读书时还能听清翻页声。">${escape(round.note)}</textarea></label>${submit("封好需求卡")}`);
+        <label id="custom" ${round.scene==="自定场景"?"":"hidden"}>你的场景<textarea name="customScene" maxlength="100">${escape(round.customScene)}</textarea></label></fieldset></div>
+        <div class="request-column"><fieldset><legend>声音提示 · 可多选</legend><div class="chips">${hints.map(hint=>`<label class="chip"><input type="checkbox" name="hints" value="${hint}" ${round.hints.includes(hint)?"checked":""}>${hint}</label>`).join("")}</div></fieldset>
+        <label>自己写一条提示<textarea name="note" maxlength="600" placeholder="例如，希望读书时还能听清翻页声。">${escape(round.note)}</textarea></label></div>${submit("封好需求卡")}`);
       break;
     case "toMixer":
       stage.innerHTML = handoff("请把设备交给调配员","需求卡已封好。换人后，由调配员打开。","我是调配员，打开需求卡");
