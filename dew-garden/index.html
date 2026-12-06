@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e2c">
+<title>露间 · 声音花园</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #102e2c;
+  --ink: #e1ecda;
+  --muted: #abc3ad;
+  --line: #ffffff26;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+:root[data-scene="pasture"] {
+  color-scheme: light;
+  --paper: #f2f0e3;
+  --ink: #334c3f;
+  --muted: #516b57;
+  --line: #334c3f35;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.25rem;
+  padding: .55rem clamp(.65rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 1.2rem Georgia, "Songti SC", SimSun, serif; white-space: nowrap; }
+nav { display: flex; gap: .3rem; }
+a { color: inherit; text-decoration: none; }
+nav a {
+  display: block;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  padding: .35rem .65rem;
+  white-space: nowrap;
+}
+nav a:hover, nav a[aria-current="page"] { border-color: var(--line); }
+nav a[aria-current="page"] { background: var(--line); }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.external { margin-inline-start: auto; color: var(--muted); font-size: .85rem; }
+.external:hover { text-decoration: underline; }
+.play-area { min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+#scene { min-height: 0; }
+#scene[hidden], #external[hidden] { display: none; }
+.mix-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color-scheme: dark;
+  background: #102e2c;
+  color: #e1ecda;
+}
+.mix-panel[hidden] { display: none; }
+.mix-panel button, .mix-panel select, .mix-panel input[type=text] {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #a2c3a560;
+  border-radius: 8px;
+  background: #173a36;
+  padding: .4em .65em;
+}
+.mix-panel button { cursor: pointer; }
+.mix-panel button:hover, .mix-panel button[aria-pressed=true] { background: #346257; }
+.mix-content { width: min(100%, 920px); margin-inline: auto; min-height: 0; overflow: auto; padding: clamp(1rem, 4vw, 3rem); }
+.mix-content h1 { font: clamp(2rem, 5vw, 3.5rem)/1.25 Georgia, "Songti SC", SimSun, serif; margin: 0; }
+.mix-content p { color: #bad0bc; }
+.mix-content label { display: block; margin: .6rem 0; }
+.mix-content input { accent-color: #aad1a7; }
+.mix-content input[type=text], .mix-content input[type=range] { width: 100%; }
+.mix-content output { float: right; }
+.mix-content .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: .65rem; }
+.mix-content section, .mix-content details { padding: .65rem .85rem; border: 1px solid #a2c3a545; border-radius: 12px; }
+.mix-content section h2 { font-size: 1.05rem; margin: 0; }
+.mix-content .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.mix-content summary { cursor: pointer; }
+.mix-content a { color: #c0dbc0; text-decoration: underline; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#garden">◌ 露间</a>
+  <nav aria-label="声音花园">
+    <a href="#garden" data-scene="garden" aria-current="page">珠落玉盘</a>
+    <a href="#pasture" data-scene="pasture">对牛弹琴</a>
+    <a href="#mix" data-scene="mix">调配音乐</a>
+  </nav>
+  <a class="external" id="external" href="https://annbutterfly.github.io/dew-garden/" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+</header>
+<div class="play-area">
+  <main id="scene"></main>
+  <main class="mix-panel" id="mix-panel" aria-labelledby="mix-title" hidden>
+    <div class="mix-content">
+      <h1 id="mix-title">调配音乐</h1>
+      <p id="step" aria-live="polite"></p>
+      <div id="stage"></div>
+      <details><summary>历史记录</summary><ul id="history"></ul></details>
+      <p>玩法参考 <a href="https://hyt512.github.io/soundmixer/?v=live-mix-1" target="_blank" rel="noopener">声音调配</a></p>
+    </div>
+  </main>
+</div>
+<noscript>请启用 JavaScript，或通过顶部链接打开原页面。</noscript>
+<script type="module">
+import { stop } from "./mix.js";
+
+const scenes = new Map([
+  ["garden", ["珠落玉盘", "https://annbutterfly.github.io/dew-garden/"]],
+  ["pasture", ["对牛弹琴 · 水墨", "https://annbutterfly.github.io/dew-garden/cow-piano.html?look=ink"]],
+]);
+const scene = document.querySelector("#scene");
+const mixer = document.querySelector("#mix-panel");
+const links = document.querySelectorAll("nav a");
+const external = document.querySelector("#external");
+
+function showScene() {
+  const requested = location.hash.slice(1);
+  const name = requested === "mix" || scenes.has(requested) ? requested : "garden";
+  if (document.documentElement.dataset.scene === name) return;
+
+  const isMix = name === "mix";
+  const [title, url] = scenes.get(name) ?? ["调配音乐"];
+  document.documentElement.dataset.scene = name;
+  document.title = title + " · 声音花园";
+  for (const link of links) {
+    if (link.dataset.scene === name) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  mixer.hidden = !isMix;
+  scene.hidden = isMix;
+  external.hidden = isMix;
+  if (isMix) {
+    scene.replaceChildren();
+    return;
+  }
+  stop();
+  external.href = url;
+
+  const frame = document.createElement("iframe");
+  frame.title = title;
+  frame.src = url;
+  frame.allow = "autoplay";
+  scene.replaceChildren(frame);
+}
+window.addEventListener("hashchange", showScene);
+showScene();
+</script>
+</body>
+</html>
