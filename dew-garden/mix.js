@@ -5,7 +5,8 @@ const tunes = [
 ];
 const voices = [["钢琴","triangle",.21],["长笛","sine",.36],["竖琴","triangle",.14],["弦乐","sine",.46]];
 const fields = [["bpm","速度",40,120," BPM"],["accent","重拍力度",0,60,"%"],["bass","低音比例",0,65,"%"]];
-const starting = () => ({step:"request",track:0,scene:"睡前放松",note:"",
+const defaultScene = "睡前放松";
+const starting = () => ({step:"request",track:0,scene:defaultScene,note:"",
   mixes:[{voice:0,bpm:60,meter:4,accent:20,bass:35},{voice:2,bpm:60,meter:4,accent:20,bass:35}]});
 const key = "dew-garden-mixer";
 let stored;
@@ -18,6 +19,7 @@ let context, timer, playing, master;
 let volume = 30;
 const notes = new Set();
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[char]);
+const sceneText = scene => scene === defaultScene ? defaultScene : `<span data-user-text>${escape(scene)}</span>`;
 const option = (label,value,current) => `<option value="${value}" ${String(value)===String(current)?"selected":""}>${label}</option>`;
 const button = (text, attrs = "") => `<button ${attrs}>${text}</button>`;
 function save() {
@@ -98,30 +100,38 @@ function render() {
   const volumeControl = `<label>试听音量<output>${volume}%</output><input name="volume" aria-label="试听音量" type="range" min="0" max="100" value="${volume}" data-suffix="%"></label>`;
   const trackName = tunes[round.track][0];
   if (current === "request") {
+    const scene = round.scene === defaultScene ? DewLanguage.translate(defaultScene) : round.scene;
     stage.innerHTML = `<form><section><label>曲目<select name="track">${tunes.map(([title],i)=>option(title,i,round.track)).join("")}</select></label>
-      <label>聆听场景<input type="text" name="scene" maxlength="80" required value="${escape(round.scene)}"></label>
+      <label>聆听场景<input type="text" name="scene" maxlength="80" required value="${escape(scene)}"></label>
       <label>声音提示<input type="text" name="note" maxlength="160" value="${escape(round.note)}" placeholder="例如，读书时想听得轻一些"></label></section>
       <div class="actions">${button("交给调配员")}</div></form>`;
   } else if (current === "mix") {
-    stage.innerHTML = `<p>${trackName} · ${escape(round.scene)}${round.note ? " · "+escape(round.note) : ""}</p>
+    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}${round.note ? ` · <span data-user-text>${escape(round.note)}</span>` : ""}</p>
       <form>${volumeControl}<div class="grid">${round.mixes.map(card).join("")}</div>
       <label>调配员偏好<select name="preferred"><option value="0">版本 A</option><option value="1">版本 B</option></select></label>
       <div class="actions">${button("封好两版，交给聆听者")}${button("返回需求卡",'type="button" data-back')}</div></form>`;
   } else if (current === "listen") {
-    stage.innerHTML = `<p>${trackName} · ${escape(round.scene)}</p><form>${volumeControl}
+    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}</p><form>${volumeControl}
       <div class="actions">${round.order.map((index,i)=>button("试听 "+(i+1),`type="button" data-play="${index}" aria-pressed="false"`)).join("")}</div>
       <label>聆听者偏好<select name="chosen"><option value="0">试听 1</option><option value="1">试听 2</option></select></label>
       <div class="actions">${button("揭晓两版")}</div></form>`;
   } else {
-    stage.innerHTML = `<p>${trackName} · ${escape(round.scene)}</p><section>
+    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}</p><section>
       <p>试听 1 是版本 ${"AB"[round.order[0]]}，试听 2 是版本 ${"AB"[round.order[1]]}。</p>
       <p>调配员选择 ${"AB"[round.preferred]}，聆听者选择 ${"AB"[round.chosen]}。</p>
       </section><div class="actions">${button("再调一轮",'data-new')}</div>`;
   }
   document.querySelector("#history").innerHTML = history.length
-    ? history.map(item=>`<li>${escape(item.scene)} · ${tunes[item.track][0]} · 调配员 ${"AB"[item.preferred]} / 聆听者 ${"AB"[item.chosen]}</li>`).join("")
+    ? history.map(item=>`<li>${sceneText(item.scene)} · ${tunes[item.track][0]} · 调配员 ${"AB"[item.preferred]} / 聆听者 ${"AB"[item.chosen]}</li>`).join("")
     : "<li>完成第一轮后，结果会出现在这里。</li>";
 }
+document.addEventListener("dew-language-change", () => {
+  const input = stage.querySelector('input[name="scene"]');
+  if (round.scene === defaultScene && input && input.value === input.defaultValue) {
+    input.defaultValue = DewLanguage.translate(defaultScene);
+    input.value = input.defaultValue;
+  }
+});
 stage.addEventListener("input", ({target}) => {
   const output = target.closest("label")?.querySelector("output");
   if (output) output.value = target.value + target.dataset.suffix;
@@ -146,7 +156,12 @@ stage.addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.target);
   if (round.step === "request") {
-    Object.assign(round,{track:Number(data.get("track")),scene:data.get("scene").trim(),note:data.get("note").trim()});
+    const scene = data.get("scene").trim();
+    Object.assign(round, {
+      track: Number(data.get("track")),
+      scene: round.scene === defaultScene && scene === event.target.elements.scene.defaultValue ? defaultScene : scene,
+      note: data.get("note").trim()
+    });
     if (!round.scene) { event.target.elements.scene.focus(); return; }
     step("mix");
   } else if (round.step === "mix") {

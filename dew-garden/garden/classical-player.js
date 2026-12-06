@@ -1,0 +1,4 @@
+'use strict';
+let scoreCursor=0,scoreEpoch=0;
+function restartScore(){scoreCursor=0;scoreEpoch=ac.currentTime+flightDuration()+.12}
+function scheduleScore(song){const now=ac.currentTime,horizon=now+flightDuration()+.16,cycle=song.seconds+2;while(scoreCursor<song.score.length&&scoreEpoch+song.score[scoreCursor].t<horizon){const note=song.score[scoreCursor],at=scoreEpoch+note.t;if(at>=now-.12){if(experience!=='catch'){const strength=(note.lead?(instrument==='piano'?.23:.115):(instrument==='piano'?.085:.04))*(.55+note.v*.45);voice(note.n,at,Math.max(.08,note.d*.94),musicBus,strength)}if(note.lead)scheduledPulses.push({at,n:note.n,duration:Math.max(.15,note.d),id:scoreCursor,flight:flightDuration()})}scoreCursor++}if(scoreCursor>=song.score.length&&now>=scoreEpoch+cycle-flightDuration()){scoreEpoch+=cycle;scoreCursor=0}if(timerEnd&&Date.now()>=timerEnd){setPlaying(false);$('#status').textContent='定时结束，花园为你保留安静。';timerEnd=0}}

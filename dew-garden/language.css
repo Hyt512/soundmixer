@@ -1,0 +1,31 @@
+#dew-language {
+  position: fixed;
+  z-index: 1000;
+  inset-block-start: max(.55rem, env(safe-area-inset-top));
+  inset-inline-end: max(.65rem, env(safe-area-inset-right));
+  border: 1px solid #466054;
+  border-radius: 2rem;
+  padding: .38rem .75rem;
+  background: #f6f5ec;
+  color: #243d35;
+  font: 600 .82rem/1.35 system-ui, sans-serif;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+#dew-language:focus-visible {
+  outline: 2px solid #36745c;
+  outline-offset: 3px;
+}
+body:has(> #dew-language) > header {
+  padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
+}
+body.garden-shell > header nav {
+  flex-wrap: wrap;
+}
+:root[lang="en"] {
+  --lesson-next-label: "Next";
+}
+body:has(> #dew-language) .scene > header,
+body:has(> #dew-language) #stringGarden > header {
+  padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
+}
