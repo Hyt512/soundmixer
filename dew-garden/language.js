@@ -421,7 +421,139 @@
     "晚风": "Evening breeze",
     "月下": "Under the moon",
     "旋律自己走 · 关": "Melody plays on its own · Off",
-    "下一音": "Next"
+    "下一音": "Next",
+    "露间 · 一条慢慢走的声音小路": "Dew Garden · A Sound Trail at Your Own Pace",
+    "耳鸣工作坊": "Tinnitus Workshop",
+    "工作坊的四段小路": "The workshop’s four stops",
+    "玉盘": "Jade Plate",
+    "调配": "Mix Music",
+    "歇一会儿": "Take a break",
+    "这一段怎么玩": "How to play this part",
+    "调一杯，自己的旋律。": "Mix a cup of melody of your own.",
+    "本机的调配记录": "Mixing history on this device",
+    "回看上一段": "Revisit the previous part",
+    "想停就停，不必完成所有互动。": "Stop whenever you like. Each interaction is optional.",
+    "把这一小段带走": "Take this little moment with you",
+    "给自己留一点空白": "Leave a little room for yourself",
+    "歇在这里，": "Rest here a while.",
+    "小路不会走掉。": "The trail will be here when you return.",
+    "声音已暂停。回来后，点游戏里的播放就能继续。": "The sound is paused. When you return, press play in the activity to continue.",
+    "回到刚才的地方": "Return to where you left off",
+    "收起": "Close",
+    "请开启 JavaScript 后体验这条声音小路。": "Enable JavaScript to explore this sound trail.",
+    "先有一点回响": "Start with a little response",
+    "想捏就捏，想听就听。这一段，先找到愿意停留的一下。": "Squeeze a pearl if you like, or simply listen. Find a moment you’d like to stay with.",
+    "点「开启花园」。大珠可以点四下碎壳，再揉捏软芯；小珠随音乐流过。你也可以只听。": "Select “Open the garden.” Tap a large pearl four times to crack its shell, then knead the soft center. Small pearls drift by with the music. You can also simply listen.",
+    "想带走哪一点感觉？": "What feeling would you like to take with you?",
+    "轻一点": "A little softer",
+    "慢一点": "A little slower",
+    "只听也很好": "Just listening is fine",
+    "接下来，有一位不赶时间的听众。": "Up next, a listener with nowhere to rush.",
+    "一颗珠子， 变成一声回应。": "A pearl becomes\na note in reply.",
+    "刚才，是手碰到了声音。 接下来，让一头不评判的牛，听听你的节奏。": "Just now, your hand met a sound.\nNext, let a cow listen to your rhythm without judgment.",
+    "弹一声、停一会儿，都算你的表达。": "Play a note or pause for a while. Both are ways to express yourself.",
+    "去给牛弹两下": "Play a few notes for the cow",
+    "表达，不必表现好": "Express yourself at your own pace",
+    "牛不打分，谱子会等你。试试弹一声，再留一点空白。": "The cow keeps no score, and the music waits for you. Play a note, then leave a little space.",
+    "自由按琴键，或点「开始跟弹」。跟弹时按对当前音，谱子才往前走，没有时间限制。喂一口草，听听牛的回应。": "Play freely, or select “Start playing along.” The score moves on when you play the current note, and you can take as long as you like. Offer a mouthful of grass and see what the cow says.",
+    "你想保留怎样的相处方式？": "How would you like to spend time together?",
+    "不用赶节奏": "No need to rush the beat",
+    "有人回应就好": "A reply is enough",
+    "留一点空白": "Leave a little space",
+    "把这一声，放回熟悉的生活。": "Bring this note back into familiar daily life.",
+    "琴声， 也可以出门走走。": "Piano notes can go out\nfor a little walk, too.",
+    "不必一直坐在琴前。 翻书、煮汤、在树下停一下，日常也能接住一段旋律。": "You can step away from the piano.\nTurn a page, stir a soup, or pause under a tree. Everyday life can hold a little melody, too.",
+    "下一段，走进原照片里的生活小角落。": "Next, step into everyday corners captured in photographs.",
+    "带着琴声去日常": "Bring the piano into everyday life",
+    "把目光交回一点生活": "Turn your attention back to everyday life",
+    "从树荫出发，顺着日常小路走。碰照片里的手绘物件，给旋律加一声。": "Begin in the shade and follow the everyday trail. Touch the hand-drawn objects in the photos to add a note to the melody.",
+    "照片保持原样，白色手绘物件可以点。厨房勺子可以拖着搅；球会弹起，水面会散出手绘涟漪。场景一张接一张走过，也随时可以停。": "The original photos stay as they are. Tap the white hand-drawn objects. Drag the kitchen spoon to stir, bounce the ball, or send drawn ripples across the water. Move through the photos one at a time and stop whenever you like.",
+    "哪一刻，是你想带回去的？": "What moment would you like to take home?",
+    "最后，把「我喜欢」调成一段具体的声音。": "Finally, give the words “I like this” a sound of their own.",
+    "把一小段生活， 调进自己的杯子。": "Mix a little of everyday life\ninto your own cup.",
+    "同一个场景，可以有不同的声音。 把想要的轻重和快慢说出来，让另一位聆听者替你调一调。": "The same scene can sound different.\nDescribe how soft, strong, fast, or slow you’d like it, and let another listener mix it for you.",
+    "先说需求，再听两版。不同的选择，也能聊一聊。": "Share what you’d like to hear, then listen to two versions. If you choose differently, talk about what you each heard.",
+    "去调配自己的声音": "Mix a sound of your own",
+    "我的偏好，值得被听见": "What I like is worth hearing",
+    "把前面留住的感觉交给调配员。可两人轮流扮演调配者与聆听者；一个人也能试。": "Share what you’ve collected with the mixer. If you’re in pairs, take turns as mixer and listener. You can also try it on your own.",
+    "先写需求，再调配 A/B 两版，交给聆听者盲选，最后一起揭晓。先复述对方的需求，再动滑杆。两人的选择不同，不代表谁听错了。": "Write down what you want to hear, mix versions A and B, let the listener choose without seeing which is which, then reveal both versions together. Repeat the other person’s request in your own words before moving the sliders. Different choices are both valid.",
+    "独处时": "When I’m alone",
+    "想听得舒适一些，先轻轻试。": "I’d like something comfortable to listen to. Let’s start softly.",
+    "从前面带来的需求：": "What you brought from earlier:",
+    "先轻轻试，听听哪种更合适": "Start softly and hear what suits you",
+    "。想放回的场景：": ". The setting you’d like to return to:",
+    "在需求卡里慢慢写": "Take your time writing it on the request card",
+    "下一段听琴的手绘牛": "Hand-drawn cow listening to the piano at the next stop",
+    "下一段日常共奏的窗边原照片": "Original window photograph from the next everyday play-along",
+    "从厨房日常带来的原照片": "Original photograph from the kitchen scene",
+    "慢慢来。 这一杯，装一点生活。": "Take your time.\nThis cup holds a little of everyday life.",
+    "这一声， 有人在听。": "Someone is listening\nto this note.",
+    "日常， 也有下一句。": "Everyday life has\nanother phrase to play.",
+    "不同的口味， 都可以。": "There’s room for\ndifferent tastes.",
+    "把这一颗声音珠放进杯子": "Put this sound bead in the cup",
+    "不用装满， 留白也很好。": "Leave a little space.\nThe cup can stay partly empty.",
+    "碰一下声音珠， 放进杯子里。": "Touch the sound bead\nto put it in the cup.",
+    "一条慢慢走的声音小路": "A sound trail at your own pace",
+    "把注意力， 借给一点生活。": "Give a little attention\nto everyday life.",
+    "从一颗珠子，到一位听众； 从熟悉的日常，到你愿意带走的声音。": "From a pearl to a listener,\nfrom familiar daily life to a sound you’d like to keep.",
+    "这是一次声音探索与交流活动。音量从舒适、轻柔开始，随时能暂停、跳过互动或休息。它不用于诊断或治疗耳鸣。": "This is a chance to explore sound and share what you hear. Start at a soft, comfortable volume. Pause, skip an interaction, or take a break whenever you like. This activity does not diagnose or treat tinnitus.",
+    "从第一颗珠开始": "Start with the first pearl",
+    "主持人：看看这条小路怎么带": "Facilitator: How to guide the trail",
+    "回到上次走到的地方": "Pick up where you left off",
+    "再留在刚才一会儿": "Stay here a little longer",
+    "已留住：": "You kept:",
+    "不急着总结，留白也可以。": "Take your time. It’s fine to leave a little space.",
+    "这颗声音珠已放进杯子": "This sound bead is in the cup",
+    "收好这一声。不用装满，继续走就好。": "You’ve saved this note. Leave some room in the cup and keep going whenever you’re ready.",
+    "这次没有留下调配结果。想再听时，可以回到调配环节慢慢试。": "No mix was saved this time. Return to the mixer and take your time trying it again whenever you’d like to listen.",
+    "不必带走所有声音，带走一点自己的偏好就好。": "Take along one thing you like, and leave the rest here.",
+    "这一杯， 有一点自己的味道。": "This cup holds\na taste of your own.",
+    "我的声音小纸条": "My Sound Note",
+    "这是一张本次体验的偏好记录，不是耳鸣改善或听力测试结果。偏好保存在本机，不会上传。": "This note records your preferences from today’s experience. It does not measure changes in tinnitus or test your hearing. Your preferences stay on this device.",
+    "愿意的话，和身边的人说一句：": "If you like, share this with someone nearby:",
+    "「我想在 ______ 的时候，听到 ______ 一点的声音。」": "“When I’m ______, I’d like the sound to be a little more ______.”",
+    "带走这张小纸条": "Take this note with you",
+    "再调一小会儿": "Mix for a little longer",
+    "再走一遍小路": "Walk the trail again",
+    "主持人：看看收尾讨论": "Facilitator: Closing discussion",
+    "留一点空白，之后再慢慢发现。": "Leave a little space to notice more later.",
+    "还没决定，也很好。": "It’s fine to leave this undecided.",
+    "我想保留：": "What I’d like to keep:",
+    "想放回的日常：": "Where I’d like to hear it:",
+    "还没决定": "Still deciding",
+    "这是一张声音偏好记录，不是耳鸣改善或听力测试结果。": "This note records sound preferences. It does not measure changes in tinnitus or test your hearing.",
+    "我的声音小纸条.txt": "My Sound Note.txt",
+    "小纸条已交给浏览器下载。": "Your browser has received the note to download.",
+    "四段小路，一次被听见的练习。": "Four stops, one chance to be heard.",
+    "建议 20–30 分钟，可由主持人按现场状态缩短或延长。没有强制停留时间，两人搭档或独自体验都可以。": "Allow 20–30 minutes and adjust the time to suit the group. There’s no minimum time at any stop. Participants can work in pairs or on their own.",
+    "玉盘 · 安顿与回应（约 3–5 分钟）": "Jade Plate · Settling in and hearing a response (about 3–5 min)",
+    "让参与者试着捏一下，也试试停手。问：「刚才哪一下，你愿意多留一会儿？」": "Invite participants to squeeze a pearl and then pause. Ask: “Was there a moment you’d like to stay with a little longer?”",
+    "对牛弹琴 · 不评判的表达（约 4–6 分钟）": "Play Piano for a Cow · Expression without judgment (about 4–6 min)",
+    "让一人弹、另一人听，不纠正演奏。问：「有人接住你的节奏，是什么感觉？」": "Ask one person to play and another to listen, leaving the playing uncorrected. Ask: “How did it feel to have someone meet you at your pace?”",
+    "日常共奏 · 回到具体生活（约 4–6 分钟）": "Everyday Play-Along · Back to familiar places (about 4–6 min)",
+    "从照片里的物件入手，不要求讲病史。问：「你想把这样的声音放回哪一刻？」": "Start with the objects in the photographs. Keep the conversation away from medical histories. Ask: “When in your day would you like to hear a sound like this?”",
+    "调配 · 偏好协商（约 6–8 分钟）": "Mix Music · Sharing and comparing preferences (about 6–8 min)",
+    "两人轮换调配者与聆听者。调配前先复述需求；盲听后讨论差异，不判断谁对。最后把偏好写成一句话。": "Take turns as mixer and listener. Repeat the request before mixing. After blind listening, discuss differences without picking a right answer. Finish by writing down a preference in one sentence.",
+    "观察的是能否自在停手、说出偏好、听见彼此的不同。不要把互动次数、弹对多少或自述变化当作疗效。": "Notice whether participants feel comfortable stopping, can say what they prefer, and can hear what others prefer. Interaction counts, correct notes, and self-reported changes are not measures of treatment effectiveness.",
+    "声音保持个人舒适水平，随时能暂停或选择无声参与。这是声音探索与交流活动，不替代专业诊疗。": "Keep sound at a personally comfortable level. Anyone may pause or participate without sound. This activity is for exploring and discussing sound and does not replace professional care.",
+    "设计边界参考：": "References that informed the activity’s scope:",
+    "NIDCD 耳鸣说明": "NIDCD information on tinnitus",
+    "VA/DoD 耳鸣指南": "VA/DoD tinnitus guideline",
+    "。这些资料不能证明本游戏具有治疗效果。": ". These resources do not establish that the activity has a therapeutic effect.",
+    "回到出发页": "Back to the start",
+    "收好自己的声音小纸条": "Save your sound note",
+    "现在来到": "You’ve reached",
+    "给这一段留一点空白。": "Leave a little room for this moment.",
+    "想停就停，没有完成门槛。": "Stop whenever you like. There’s no minimum to complete.",
+    "两版已揭晓，想聊一聊或收好小纸条都可以。": "Both mixes have been revealed. Talk them over or save your note whenever you’re ready.",
+    "可以不选": "Optional",
+    "露间工作坊": "Dew Garden Workshop",
+    "沿日常小路继续": "Continue along the everyday trail",
+    "上一处": "Previous stop",
+    "下一处日常": "Next everyday stop",
+    "已走到水面，想停就停": "You’ve reached the water. Stop whenever you like.",
+    "我想放回的日常：": "Where I’d like to hear it:",
+    "、": ", "
   };
   const chinese = {
     "DEW GARDEN": "露间",
@@ -446,6 +578,14 @@
   const normalize = text => text.trim().replace(/\s+/g, " ");
   const lookup = (table, key) => Object.hasOwn(table, key) ? table[key] : undefined;
   const patterns = [
+    [/^(.+？) · 可以不选$/, (_, prompt) => `${translateEnglish(prompt)} · Optional`],
+    [/^(已留住：|我想保留：|我想放回的日常：|想放回的日常：|现在来到)(.+)$/, (_, label, value) =>
+      `${english[label]} ${translateEnglish(value)}`],
+    [/^从前面带来的需求：(.+)。想放回的场景：(.+)。$/, (_, notes, scene) =>
+      `What you brought from earlier: ${translateEnglish(notes)}. The setting you’d like to return to: ${translateEnglish(scene)}.`],
+    [/^(\d+\/4) 拍$/, (_, meter) => `${meter} time`],
+    [/^重拍 (\d+)%$/, (_, value) => `Accent ${value}%`],
+    [/^低音 (\d+)%$/, (_, value) => `Bass ${value}%`],
     [/^(版本|试听) ([AB12])$/, (_, word, id) => english[word + " ⟦⟧"]?.replace("⟦⟧", id) ?? `Preview ${id}`],
     [/^(\d+) 拍 \/ 分$/, (_, tempo) => `${tempo} BPM`],
     [/^(\d+) 分钟$/, (_, minutes) => `${minutes} minutes`],
@@ -475,6 +615,11 @@
     }
     if (text.includes("\n")) return text.split("\n").map(translateEnglish).join("\n");
     if (text.includes(" · ")) return text.split(" · ").map(translateEnglish).join(" · ");
+    // The workshop stores the original choice labels, including paired notes.
+    if (text.includes("，")) {
+      const parts = text.split("，");
+      if (parts.every(part => lookup(english, part))) return parts.map(part => english[part]).join(", ");
+    }
     return text;
   }
 
@@ -490,7 +635,7 @@
   // language never replaces controls, reloads a scene, or resets its state.
   const sources = new WeakMap();
   const attributes = ["aria-label", "aria-description", "alt", "title", "placeholder"];
-  const excluded = "script, style, textarea, [data-user-text], #dew-language";
+  const excluded = "script, style, textarea, [data-user-text], .dew-language";
   function localize(node, field, read, write) {
     const current = read();
     if (current === null || !current.trim()) return;
@@ -522,11 +667,9 @@
     document.documentElement.lang = language;
     if (document.head) visit(document.head);
     if (document.body) visit(document.body);
-    const control = document.querySelector("#dew-language");
-    if (control) {
+    for (const control of document.querySelectorAll(".dew-language")) {
       control.textContent = language === "en" ? "Language · EN" : "语言 · 中文";
-      if (language === "en") control.setAttribute("aria-label", "Switch to Chinese");
-      else control.setAttribute("aria-label", "切换为英文");
+      control.setAttribute("aria-label", language === "en" ? "Switch to Chinese" : "切换为英文");
     }
     document.dispatchEvent(new Event("dew-language-change"));
   }
@@ -538,16 +681,9 @@
     try {
       if (parent !== window && parent.DewLanguage) shell = parent.DewLanguage;
     } catch {}
-    if (!shell) {
-      const button = document.createElement("button");
-      button.id = "dew-language";
-      button.type = "button";
-      button.addEventListener("click", () => {
-        const next = language === "en" ? "zh-CN" : "en";
-        try { localStorage.setItem(storageKey, next); } catch {}
-        applyLanguage(next);
-      });
-      document.body.append(button);
+    if (!shell) addControl(document.body, toggle, "dew-language");
+    for (const dialog of document.querySelectorAll("dialog")) {
+      addControl(dialog, shell?.toggle ?? toggle);
     }
     applyLanguage(shell?.current ?? language);
     new MutationObserver(records => {
@@ -561,7 +697,23 @@
     });
   }
 
-  window.DewLanguage = { translate, get current() { return language; } };
+  function addControl(container, onToggle, id) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "dew-language";
+    if (id) button.id = id;
+    button.addEventListener("click", onToggle);
+    if (id) container.append(button);
+    else container.prepend(button);
+  }
+
+  function toggle() {
+    const next = language === "en" ? "zh-CN" : "en";
+    try { localStorage.setItem(storageKey, next); } catch {}
+    applyLanguage(next);
+  }
+
+  window.DewLanguage = { translate, toggle, get current() { return language; } };
   document.documentElement.lang = language;
   window.addEventListener("storage", event => {
     if (event.key === storageKey || event.key === null) applyLanguage(event.newValue);

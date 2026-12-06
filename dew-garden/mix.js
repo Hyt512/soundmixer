@@ -17,9 +17,25 @@ const stage = document.querySelector("#stage");
 const phase = document.querySelector("#step");
 let context, timer, playing, master;
 let volume = 30;
+// A new workshop brings a short listening brief into the existing A/B activity.
+export function beginWorkshopMix(brief = {}) {
+  stop(); round = starting();
+  if (typeof brief.scene === 'string' && brief.scene.trim()) round.scene = brief.scene.slice(0,80);
+  if (typeof brief.note === 'string') round.note = brief.note.slice(0,160);
+  round.workshopBrief = {scene: round.scene, note: round.note};
+  if (brief.slow) round.mixes.forEach(mix => { mix.bpm = 52; });
+  save(); render();
+}
 const notes = new Set();
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[char]);
-const sceneText = scene => scene === defaultScene ? defaultScene : `<span data-user-text>${escape(scene)}</span>`;
+const suppliedBySite = (entry, field) =>
+  (entry.workshopBrief && entry[field] === entry.workshopBrief[field]) || (field === "scene" && entry.scene === defaultScene);
+const briefText = (entry, field) => suppliedBySite(entry, field)
+  ? escape(entry[field])
+  : `<span data-user-text>${escape(entry[field])}</span>`;
+const briefValue = (entry, field) => suppliedBySite(entry, field)
+  ? DewLanguage.translate(entry[field])
+  : entry[field];
 const option = (label,value,current) => `<option value="${value}" ${String(value)===String(current)?"selected":""}>${label}</option>`;
 const button = (text, attrs = "") => `<button ${attrs}>${text}</button>`;
 function save() {
@@ -100,36 +116,39 @@ function render() {
   const volumeControl = `<label>试听音量<output>${volume}%</output><input name="volume" aria-label="试听音量" type="range" min="0" max="100" value="${volume}" data-suffix="%"></label>`;
   const trackName = tunes[round.track][0];
   if (current === "request") {
-    const scene = round.scene === defaultScene ? DewLanguage.translate(defaultScene) : round.scene;
+    const scene = briefValue(round, "scene");
+    const note = briefValue(round, "note");
     stage.innerHTML = `<form><section><label>曲目<select name="track">${tunes.map(([title],i)=>option(title,i,round.track)).join("")}</select></label>
       <label>聆听场景<input type="text" name="scene" maxlength="80" required value="${escape(scene)}"></label>
-      <label>声音提示<input type="text" name="note" maxlength="160" value="${escape(round.note)}" placeholder="例如，读书时想听得轻一些"></label></section>
+      <label>声音提示<input type="text" name="note" maxlength="160" value="${escape(note)}" placeholder="例如，读书时想听得轻一些"></label></section>
       <div class="actions">${button("交给调配员")}</div></form>`;
   } else if (current === "mix") {
-    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}${round.note ? ` · <span data-user-text>${escape(round.note)}</span>` : ""}</p>
+    stage.innerHTML = `<p>${trackName} · ${briefText(round, "scene")}${round.note ? ` · ${briefText(round, "note")}` : ""}</p>
       <form>${volumeControl}<div class="grid">${round.mixes.map(card).join("")}</div>
       <label>调配员偏好<select name="preferred"><option value="0">版本 A</option><option value="1">版本 B</option></select></label>
       <div class="actions">${button("封好两版，交给聆听者")}${button("返回需求卡",'type="button" data-back')}</div></form>`;
   } else if (current === "listen") {
-    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}</p><form>${volumeControl}
+    stage.innerHTML = `<p>${trackName} · ${briefText(round, "scene")}</p><form>${volumeControl}
       <div class="actions">${round.order.map((index,i)=>button("试听 "+(i+1),`type="button" data-play="${index}" aria-pressed="false"`)).join("")}</div>
       <label>聆听者偏好<select name="chosen"><option value="0">试听 1</option><option value="1">试听 2</option></select></label>
       <div class="actions">${button("揭晓两版")}</div></form>`;
   } else {
-    stage.innerHTML = `<p>${trackName} · ${sceneText(round.scene)}</p><section>
+    stage.innerHTML = `<p>${trackName} · ${briefText(round, "scene")}</p><section>
       <p>试听 1 是版本 ${"AB"[round.order[0]]}，试听 2 是版本 ${"AB"[round.order[1]]}。</p>
       <p>调配员选择 ${"AB"[round.preferred]}，聆听者选择 ${"AB"[round.chosen]}。</p>
       </section><div class="actions">${button("再调一轮",'data-new')}</div>`;
   }
   document.querySelector("#history").innerHTML = history.length
-    ? history.map(item=>`<li>${sceneText(item.scene)} · ${tunes[item.track][0]} · 调配员 ${"AB"[item.preferred]} / 聆听者 ${"AB"[item.chosen]}</li>`).join("")
+    ? history.map(item=>`<li>${briefText(item, "scene")} · ${tunes[item.track][0]} · 调配员 ${"AB"[item.preferred]} / 聆听者 ${"AB"[item.chosen]}</li>`).join("")
     : "<li>完成第一轮后，结果会出现在这里。</li>";
 }
 document.addEventListener("dew-language-change", () => {
-  const input = stage.querySelector('input[name="scene"]');
-  if (round.scene === defaultScene && input && input.value === input.defaultValue) {
-    input.defaultValue = DewLanguage.translate(defaultScene);
-    input.value = input.defaultValue;
+  for (const field of ["scene", "note"]) {
+    const input = stage.querySelector(`input[name="${field}"]`);
+    if (input && suppliedBySite(round, field) && input.value === input.defaultValue) {
+      input.defaultValue = briefValue(round, field);
+      input.value = input.defaultValue;
+    }
   }
 });
 stage.addEventListener("input", ({target}) => {
@@ -156,11 +175,15 @@ stage.addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.target);
   if (round.step === "request") {
-    const scene = data.get("scene").trim();
+    const fields = event.target.elements;
+    const readBrief = field => {
+      const value = data.get(field).trim();
+      return suppliedBySite(round, field) && value === fields[field].defaultValue ? round[field] : value;
+    };
     Object.assign(round, {
       track: Number(data.get("track")),
-      scene: round.scene === defaultScene && scene === event.target.elements.scene.defaultValue ? defaultScene : scene,
-      note: data.get("note").trim()
+      scene: readBrief("scene"),
+      note: readBrief("note")
     });
     if (!round.scene) { event.target.elements.scene.focus(); return; }
     step("mix");
@@ -170,8 +193,9 @@ stage.addEventListener("submit", event => {
     step("listen");
   } else if (round.step === "listen") {
     round.chosen = round.order[Number(data.get("chosen"))];
-    history.unshift({track:round.track,scene:round.scene,preferred:round.preferred,chosen:round.chosen});
+    history.unshift({track:round.track,scene:round.scene,preferred:round.preferred,chosen:round.chosen,workshopBrief:round.workshopBrief});
     step("result");
+    document.dispatchEvent(new CustomEvent('workshop:mix-result', {detail:{scene:round.scene,track:tunes[round.track][0],mix:{...round.mixes[round.chosen]},same:round.preferred===round.chosen}}));
   }
 });
 window.addEventListener("pagehide",stop);

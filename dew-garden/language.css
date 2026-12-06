@@ -1,4 +1,4 @@
-#dew-language {
+.dew-language {
   position: fixed;
   z-index: 1000;
   inset-block-start: max(.55rem, env(safe-area-inset-top));
@@ -12,15 +12,12 @@
   letter-spacing: normal;
   cursor: pointer;
 }
-#dew-language:focus-visible {
+.dew-language:focus-visible {
   outline: 2px solid #36745c;
   outline-offset: 3px;
 }
 body:has(> #dew-language) > header {
   padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
-}
-body.garden-shell > header nav {
-  flex-wrap: wrap;
 }
 :root[lang="en"] {
   --lesson-next-label: "Next";
@@ -28,4 +25,23 @@ body.garden-shell > header nav {
 body:has(> #dew-language) .scene > header,
 body:has(> #dew-language) #stringGarden > header {
   padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
+}
+
+dialog > .dew-language {
+  position: sticky;
+  inset-block-start: 0;
+  inset-inline-end: auto;
+  display: block;
+  margin-inline-start: auto;
+  margin-block-end: .5rem;
+}
+.workshop-shell:has(> #dew-language) .journey-header ol {
+  flex-wrap: wrap;
+  row-gap: .4rem;
+}
+@media (max-width: 580px) {
+  body.workshop-shell:has(> #dew-language) > header {
+    padding-inline-end: 1rem;
+    padding-block-start: 2.8rem;
+  }
 }
