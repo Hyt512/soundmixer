@@ -12,3 +12,6 @@ https://github.com/nbrosowsky/tonejs-instruments/blob/622c2f1c32c8cfce4158ddc3eb
 
 This site includes a subset of the original MP3 files, unchanged on disk.
 Playback adjusts pitch, note duration and gain according to the arrangement.
+
+The Dew Garden previews are arrangements made with the credited VSO2 piano samples.
+The MP3 previews combine pitch-shifted, gain-adjusted samples using the game score excerpts.
