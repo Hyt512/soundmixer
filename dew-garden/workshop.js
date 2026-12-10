@@ -111,7 +111,7 @@ function openJourneySetup(){
  function renderScene(){
   const item=chosenScene();
   const [description,task]=sceneIntroductions[item.id];
-  $('setupSceneImage').src=DrawnArt.url('scene-'+item.id+'.webp');
+  $('setupSceneImage').src=new URL('./catalog-images/'+item.id+'.webp',import.meta.url).href;
   $('setupSceneName').textContent=item.name+' · '+item.title;
   $('setupSceneDescription').textContent=description;
   $('setupSceneTask').textContent=task;
