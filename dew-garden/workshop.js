@@ -1,4 +1,4 @@
-import {stop,beginWorkshopMix} from './mix.js?v=cow-song-choice-1';
+import {stop,beginWorkshopMix} from './mix.js?v=mix-song-choice-1';
 const $=id=>document.getElementById(id),KEY='dew-workshop-v2';
 const stages=[
  {
@@ -32,8 +32,8 @@ const stages=[
   "id": "mix",
   "name": "调配同一首",
   "purpose": "我的偏好，值得被听见",
-  "prompt": "两版都使用刚才那句旋律。先复述需求，再调音色、速度和轻重；最后盲听比较。",
-  "guide": "需求卡已经带来日常场景、偏好和那段真实旋律。两版使用相同音符与停顿，只改变表达方式。一人调、另一人盲听，再交换。不同的选择不代表谁错了。"
+  "prompt": "选一首想调配的曲子，再用同一首做 A、B 两版。先复述需求，再调音色、速度和轻重，最后盲听比较。",
+  "guide": "需求卡会带来日常场景、偏好和刚才的合奏。你也可以另选曲目，两版会使用你选定的同一首。一人调、另一人盲听，再交换。不同的选择不代表谁错了。"
  }
 ];
 const fresh=()=>({version:2,parcel:null,started:false,furthest:0,notes:['','',''],collected:[false,false,false],dailyScene:'',instrument:'',mixStarted:false,result:null});

@@ -1,8 +1,13 @@
-const tunes = [
-  ["月光奏鸣曲", [56,61,64,56,61,64,56,61,64,56,61,64,56,61,64,56,61,64,57,61,64,57,61,64,57,62,66,57,62,66,56,60,66,56,61,64,56,61,63,54,60,63], [37,35,33,32], 3],
-  ["欢乐颂", [64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,null,64,64,65,67,67,65,64,62,60,60,62,64,62,60,60,null], [48,43,48,43,48,43,48,48], 1],
-  ["小星星", [60,60,67,67,69,69,67,null,65,65,64,64,62,62,60,null,67,67,65,65,64,64,62,null,67,67,65,65,64,64,62,null], [48,53,53,48,48,43,48,43], 1],
-];
+const carriedTrack=3;
+const tuneOrder=['moonlight','ode','mozart',null,'bach','clairDeLune','mozartAdagio','blueDanube','traumerei','gymnopedie'];
+
+const tunes=tuneOrder.map(id=>{
+  if(!id)return null;
+  const tune=window.LIFE_TUNES.find(item=>item.id===id);
+  const sequence=window.lifeCatchBars(tune).flatMap((_,bar)=>window.lifeCowCall({baseId:id},bar));
+  return {title:tune.name,sequence};
+});
+
 const voices = [["钢琴","triangle",.21],["长笛","sine",.36],["竖琴","triangle",.14],["弦乐","sine",.46]];
 const fields = [["bpm","速度",40,120," BPM"],["accent","重拍力度",0,60,"%"],["bass","低音比例",0,65,"%"]];
 const starting = () => ({step:"request",track:0,scene:"睡前放松",note:"",
@@ -23,12 +28,16 @@ const layerDefaults=(mix,i)=>({melody:70,chords:48,chordVoice:i?3:0,pattern:i?0:
 round.mixes=round.mixes.map(layerDefaults);
 function registerLifeMelody(p) {
   if(!p||typeof p.name!=='string'||!Array.isArray(p.notes)||!p.notes.length||p.notes.length>128||!p.notes.every(n=>(n.midi===null||Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72)&&Number.isFinite(n.beats)&&n.beats>=.25&&n.beats<=2))return false;
-  const sequence=p.rehearsal?.ready?window.lifeCowSequence(p):window.lifeSequence(p);tunes[3]=[p.name.slice(0,140),sequence.map(n=>n.midi),window.lifeBase(p).bars.map(b=>b[0]),1,sequence.map(n=>n.beats),sequence];return true;
+  const sequence=p.rehearsal?.ready?window.lifeCowSequence(p):window.lifeSequence(p);
+  tunes[carriedTrack]={title:p.name.slice(0,140),sequence};
+  return true;
 }
-if(round.workshopMelody){try{if(registerLifeMelody(round.workshopMelody))round.track=3}catch{round.track=0;round.step='request'}}
+if(round.workshopMelody){
+  try{registerLifeMelody(round.workshopMelody)}catch{delete round.workshopMelody}
+}
 if(!tunes[round.track])round=starting();
 const history=Array.isArray(stored?.history)?stored.history.filter(item=>item&&typeof item==='object').slice(0,100):[];
-const historyTitle=item=>typeof item.title==='string'?item.title:(tunes[item.track]?.[0]||'之前的自定义小曲');
+const historyTitle=item=>typeof item.title==='string'?item.title:(tunes[item.track]?.title||'之前的自定义小曲');
 const stage = document.querySelector("#stage");
 const phase = document.querySelector("#step");
 let context, timer, playing, master, layerBuses;
@@ -36,7 +45,8 @@ let volume = 30;
 // A new workshop brings a short listening brief into the existing A/B activity.
 export function beginWorkshopMix(brief = {}) {
   stop(); round = starting();round.mixes=round.mixes.map(layerDefaults);
-  if(registerLifeMelody(brief.melody)){round.track=3;round.workshopMelody=JSON.parse(JSON.stringify(brief.melody));round.mixes.forEach(mix=>{mix.bpm=Math.max(40,Math.min(120,brief.melody.bpm||60))});}
+  tunes[carriedTrack]=null;
+  if(registerLifeMelody(brief.melody)){round.track=carriedTrack;round.workshopMelody=JSON.parse(JSON.stringify(brief.melody));round.mixes.forEach(mix=>{mix.bpm=Math.max(40,Math.min(120,brief.melody.bpm||60))});}
   if (typeof brief.scene === 'string' && brief.scene.trim()) round.scene = brief.scene.slice(0,80);
   if (typeof brief.note === 'string') round.note = brief.note.slice(0,160);
   if (brief.slow) round.mixes.forEach(mix => { mix.bpm = 52; });
@@ -96,23 +106,19 @@ async function play(control) {
   try { await context.resume(); } catch { stop(); return; }
   if (playing !== index) return;
   control.setAttribute("aria-pressed","true");
-  const [,melody,bass,subdivision,durations,arrangement] = tunes[round.track];
+  const {sequence} = tunes[round.track];
   let cursor = 0;
   function tick() {
     const mix = layerDefaults(round.mixes[index],index);
-    const interval = 60 / mix.bpm / subdivision * (durations?.[cursor % melody.length] || 1);
-    const accent = cursor % (mix.meter * subdivision) === 0 ? mix.accent / 100 : 0;
-    tone(melody[cursor % melody.length], mix.voice, .28 * mix.melody/100 * (1 + accent), Math.max(voices[mix.voice][2],interval*.85));
-    if(arrangement){const event=arrangement[cursor%arrangement.length];if(event.bass!==undefined){
+    const event = sequence[cursor % sequence.length];
+    const interval = 60 / mix.bpm * event.beats;
+    const accent = cursor % mix.meter === 0 ? mix.accent / 100 : 0;
+    tone(event.midi, mix.voice, .28 * mix.melody/100 * (1 + accent), Math.max(voices[mix.voice][2],interval*.85));
+    if(event.bass!==undefined){
       const chord=event.chord||window.lifeHarmonyFor?.(round.workshopMelody?.baseId,event.bass)||[event.bass,event.bass+4,event.bass+7];
       const span=60/mix.bpm*(event.harmonyBeats||4),strength=.18*mix.chords/100;
       if(mix.chords){if(mix.pattern===1){const pattern=[0,1,2,1,0,1,2,1];pattern.forEach((degree,i)=>tone(chord[degree],mix.chordVoice,strength*.6,span/3,'chords',i*span/8))}else tone(chord,mix.chordVoice,strength,span*.94,'chords')}
       if(mix.bass)tone(event.bass-12,0,.10*mix.bass/65,span*.9,'bass');
-    }}
-    if (!arrangement && cursor % subdivision === 0 && mix.bass) {
-      const line = Math.floor((cursor % melody.length) / (melody.length / bass.length));
-      tone(bass[line], 0, mix.bass / 650, interval * subdivision * 1.2,'bass');
-      if(cursor%(subdivision*4)===0&&mix.chords)tone(window.lifeHarmonyFor?.(['moonlight','ode','mozart'][round.track],bass[line])||[bass[line],bass[line]+4,bass[line]+7],mix.chordVoice,.18*mix.chords/100,60/mix.bpm*3.8,'chords');
     }
     cursor++;
     timer = setTimeout(tick,interval * 1000);
@@ -138,9 +144,9 @@ function render() {
   const current = round.step;
   phase.textContent = ({request:"1 / 4 · 选曲与聆听需求",mix:"2 / 4 · 实时调配两版",listen:"3 / 4 · 聆听者盲选",result:"4 / 4 · 揭晓选择"})[current];
   const volumeControl = `<label>试听音量<output>${volume}%</output><input name="volume" aria-label="试听音量" type="range" min="0" max="100" value="${volume}" data-suffix="%"></label>`;
-  const trackName = tunes[round.track][0];
+  const trackName = escape(tunes[round.track].title);
   if (current === "request") {
-    stage.innerHTML = `<form><section><label>曲目<select name="track">${tunes.map(([title],i)=>!round.workshopMelody||i===round.track?option(title,i,round.track):'').join("")}</select></label>
+    stage.innerHTML = `<form><section><label>曲目<select name="track">${tunes.map((track,i)=>track?option(escape(i===carriedTrack?'刚才的合奏 · '+track.title:track.title),i,round.track):'').join("")}</select></label>
       <label>聆听场景<input type="text" name="scene" maxlength="80" required value="${escape(round.scene)}"></label>
       <label>声音提示<input type="text" name="note" maxlength="160" value="${escape(round.note)}" placeholder="例如，读书时想听得轻一些"></label></section>
       <div class="actions">${button("交给调配员")}</div></form>`;
@@ -180,7 +186,12 @@ stage.addEventListener("click", ({target}) => {
   if (target.matches("[data-play]")) play(target);
   if (target.matches("[data-back]")) step("request");
   if (target.matches("[data-new]")) {
-    round = starting();
+    const workshopMelody=round.workshopMelody;
+    round=starting();
+    if(tunes[carriedTrack]&&workshopMelody){
+      round.workshopMelody=workshopMelody;
+      round.track=carriedTrack;
+    }
     step("request");
   }
 });
@@ -188,8 +199,10 @@ stage.addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.target);
   if (round.step === "request") {
-    Object.assign(round,{track:Number(data.get("track")),scene:data.get("scene").trim(),note:data.get("note").trim()});
-    if (!round.scene) { event.target.elements.scene.focus(); return; }
+    const scene=data.get("scene").trim(), track=Number(data.get("track"));
+    if (!scene) { event.target.elements.scene.focus(); return; }
+    if (!tunes[track]) return;
+    Object.assign(round,{track,scene,note:data.get("note").trim()});
     step("mix");
   } else if (round.step === "mix") {
     round.preferred = Number(data.get("preferred"));
@@ -197,9 +210,9 @@ stage.addEventListener("submit", event => {
     step("listen");
   } else if (round.step === "listen") {
     round.chosen = round.order[Number(data.get("chosen"))];
-    history.unshift({track:round.track,title:tunes[round.track]?.[0]||round.workshopMelody?.name||"自定义小曲",scene:round.scene,preferred:round.preferred,chosen:round.chosen});
+    history.unshift({track:round.track,title:tunes[round.track]?.title||round.workshopMelody?.name||"自定义小曲",scene:round.scene,preferred:round.preferred,chosen:round.chosen});
     step("result");
-    document.dispatchEvent(new CustomEvent('workshop:mix-result', {detail:{scene:round.scene,track:tunes[round.track][0],mix:{...round.mixes[round.chosen]},same:round.preferred===round.chosen}}));
+    document.dispatchEvent(new CustomEvent('workshop:mix-result', {detail:{scene:round.scene,track:tunes[round.track].title,mix:{...round.mixes[round.chosen]},same:round.preferred===round.chosen}}));
   }
 });
 window.addEventListener("pagehide",stop);
