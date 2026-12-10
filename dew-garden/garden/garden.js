@@ -10,17 +10,22 @@ if(typeof CLASSICAL_SCORES!=='undefined')tracks.push(...CLASSICAL_SCORES);
 let experience='relax';
 let instrument='piano',mode='play',trackIndex=tracks.length>3?3:0,playing=false,muted=false,timerEnd=0,pauseTimer=0;
 const levels={music:.35,water:.25,wind:.15,touch:.30,master:.45};
+const workshopWindScale=new URLSearchParams(location.search).get('life')==='1' ? .7 : 1;
 let ac,master,compressor,channels={},convolver,wet,musicBus,notes=[],schedulerId,beat=0,nextBeat=0,melodyBeat=0,melodyIndex=0,lastTouch=-10,holdVoice=null;
 let scheduledPulses=[];
 const FALL_TIME=.95;
 const freq=n=>440*2**((n-69)/12);
 function smooth(param,value,duration=.4){const t=ac.currentTime;param.cancelScheduledValues(t);param.setTargetAtTime(value,t,duration/4)}
 function makeBus(destination,gain=1){const g=ac.createGain();g.gain.value=gain;g.connect(destination);return g}
+function channelLevel(key){
+ if(key==='wind')return levels.wind*workshopWindScale;
+ return key==='touch'&&mode==='listen'?0:levels[key];
+}
 function initializeAudio(){
  ac=new (window.AudioContext||window.webkitAudioContext)();
  master=ac.createGain();master.gain.value=0;compressor=ac.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=4;compressor.attack.value=.01;compressor.release.value=.3;
  master.connect(compressor).connect(ac.destination);
- for(const k of ['music','water','wind','touch'])channels[k]=makeBus(master,levels[k]);
+ for(const k of ['music','water','wind','touch'])channels[k]=makeBus(master,channelLevel(k));
  convolver=ac.createConvolver();const length=ac.sampleRate*2.6,impulse=ac.createBuffer(2,length,ac.sampleRate);
  for(let ch=0;ch<2;ch++){let a=impulse.getChannelData(ch);for(let i=0;i<length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.55))*.35}
  convolver.buffer=impulse;wet=makeBus(master,.19);convolver.connect(wet);
@@ -76,7 +81,7 @@ function selectButtons(key,value){$$('[data-'+key+']').forEach(b=>{let active=b.
 $$('[data-instrument]').forEach(b=>b.onclick=()=>{instrument=b.dataset.instrument;selectButtons('instrument',instrument);if(ac){holdVoice?.release();switchMusic()}$('#sceneTitle').textContent=tracks[trackIndex].name+' · '+(instrument==='piano'?'钢琴':'小提琴')});
 $$('[data-track]').forEach(b=>b.onclick=()=>{trackIndex=+b.dataset.track;selectButtons('track',trackIndex);if(ac)switchMusic();$('#sceneTitle').textContent=tracks[trackIndex].name+' · '+(instrument==='piano'?'钢琴':'小提琴');if(playing)$('#status').textContent='正在播放 · '+tracks[trackIndex].name});
 $$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;selectButtons('mode',mode);holdVoice?.release();if(ac)smooth(channels.touch.gain,mode==='play'?levels.touch:0,.25);$('#modeHint').textContent=mode==='play'?'大约五颗里一颗大珠可捏，放着也会自然消散。':'旋律自在流淌，触碰只留下光与余韵。'});
-function levelInput(key,value){levels[key]=value/100;const input=$('#'+key);input.value=value;input.style.background=`linear-gradient(to right,#b0c58f ${value}%,#365047 ${value}%)`;$('#'+key+'Out').textContent=value+'%';if(ac){if(key==='master')smooth(master.gain,playing&&!muted?levels.master:0);else smooth(channels[key].gain,key==='touch'&&mode==='listen'?0:levels[key])}}
+function levelInput(key,value){levels[key]=value/100;const input=$('#'+key);input.value=value;input.style.background=`linear-gradient(to right,#b0c58f ${value}%,#365047 ${value}%)`;$('#'+key+'Out').textContent=value+'%';if(ac){if(key==='master')smooth(master.gain,playing&&!muted?levels.master:0);else smooth(channels[key].gain,channelLevel(key))}}
 for(const key of Object.keys(levels)){$('#'+key).oninput=e=>levelInput(key,+e.target.value);levelInput(key,Math.round(levels[key]*100))}
 $('#restore').onclick=()=>{for(const [k,v]of Object.entries({music:35,water:25,wind:15,touch:30,master:45}))levelInput(k,v)};
 $('#timer').onchange=()=>{pauseTimer=playing?0:+$('#timer').value*60000;timerEnd=playing&&+$('#timer').value?Date.now()+(+$('#timer').value)*60000:0};
