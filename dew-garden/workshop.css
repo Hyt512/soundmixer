@@ -45,3 +45,30 @@
 @media (max-width: 480px) {
   .setup-modes { grid-template-columns: 1fr; }
 }
+
+.setup-scene, .setup-preview { margin: 0 0 12px; }
+.setup-scene img {
+  display: block;
+  width: 100%;
+  height: clamp(132px, 26dvh, 230px);
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}
+.setup-scene h3 { margin: 10px 0 0; font-size: 16px; }
+#journeySetup .setup-scene p { margin: 4px 0; }
+.setup-task { padding-left: 10px; border-left: 2px solid #aaa; }
+.setup-task strong { margin-right: 4px; }
+.setup-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 12px;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 12px;
+}
+#journeySetup button:disabled { opacity: .4; cursor: default; transform: none; }
+#setupChooseScene { font-weight: 700; }
+.setup-preview figcaption { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.setup-preview audio { display: block; width: 100%; }

@@ -56,7 +56,7 @@ function go(kind,index=0){const hash=kind==='welcome'?'#welcome':kind==='end'?'#
 function pause(){stop();const frame=$('scene').querySelector('iframe');frame?.contentWindow?.postMessage({type:'dew-workshop',action:'pause'},location.origin)}
 function retire(){pause();const frame=$('scene').querySelector('iframe');if(frame){clearTimeout(retireTimer);retireTimer=setTimeout(()=>frame.remove(),500)}}
 function parse(){const match=location.hash.match(/^#(play|between)-(\d)$/);if(match){let i=Number(match[2])-1;if(i>=0&&i<stages.length&&state.started&&i<=state.furthest)return{kind:match[1],index:i};}if(location.hash==='#takeaway'&&state.started&&state.furthest===stages.length-1)return{kind:'end',index:stages.length-1};return{kind:'welcome',index:0}}
-function frame(index){const item=stages[index];$('scene').hidden=index===stages.length-1;$('mix-panel').hidden=index!==stages.length-1;if(index===stages.length-1){$('scene').replaceChildren();if(!state.mixStarted){const scene=state.notes[2]||state.dailyScene||'独处时';const note=state.notes.slice(0,2).filter(Boolean).join('，');beginWorkshopMix({melody:state.parcel,scene,note:note||'想听得舒适一些，先轻轻试。',slow:note.includes('慢')||note.includes('节奏')});state.mixStarted=true;save()}$('workshopBrief').textContent='从前面带来的需求：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'先轻轻试，听听哪种更合适')+'。想放回的场景：'+(state.notes[2]||state.dailyScene||'在需求卡里慢慢写')+'。';return}const existing=$('scene').querySelector('iframe');if(existing?.dataset.stage===item.id)return;const f=document.createElement('iframe');f.dataset.stage=item.id;f.title=item.name;const frameUrl=new URL(item.url,location.href);frameUrl.searchParams.set('v','cow-cover-2');f.src=frameUrl.href;f.allow='autoplay';$('scene').replaceChildren(f)}
+function frame(index){const item=stages[index];$('scene').hidden=index===stages.length-1;$('mix-panel').hidden=index!==stages.length-1;if(index===stages.length-1){$('scene').replaceChildren();if(!state.mixStarted){const scene=state.notes[2]||state.dailyScene||'独处时';const note=state.notes.slice(0,2).filter(Boolean).join('，');beginWorkshopMix({melody:state.parcel,scene,note:note||'想听得舒适一些，先轻轻试。',slow:note.includes('慢')||note.includes('节奏')});state.mixStarted=true;save()}$('workshopBrief').textContent='从前面带来的需求：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'先轻轻试，听听哪种更合适')+'。想放回的场景：'+(state.notes[2]||state.dailyScene||'在需求卡里慢慢写')+'。';return}const existing=$('scene').querySelector('iframe');if(existing?.dataset.stage===item.id)return;const f=document.createElement('iframe');f.dataset.stage=item.id;f.title=item.name;const frameUrl=new URL(item.url,location.href);frameUrl.searchParams.set('v','scene-catalog-1');f.src=frameUrl.href;f.allow='autoplay';$('scene').replaceChildren(f)}
 function collage(index=-1){return '<div class="story-collage '+(index===0?'cow-listening':'')+'">'+(index===0?'':'<img class="story-illustration" src="'+DrawnArt.url(index<0?'cover-cow-catching.webp':'story-mixer.webp')+'" alt="">')+(index===0?'<img class="story-cow" src="garden/sketch-cow.png" alt="下一段听琴的手绘牛">':'')+'<span class="story-words">'+(index<0?'慢慢接。\n让一颗声音，落进日常。':['这一声，\n有人在听。','日常，\n也有下一句。','不同的口味，\n都可以。'][index])+'</span>'+(index>=0?'<button class="story-bead" type="button" aria-label="收好这一颗声音珠">'+DrawnArt.html('pearl')+'</button>':'')+'<span class="story-margin">'+(index<0?'不用每颗都接住。\n留几声喜欢的就好。':'碰一下声音珠，\n带去下一段。')+'</span></div>'}
 function setStory(html){storyCleanup();$('journeyStory').innerHTML=html;$('journeyStory').scrollTop=0;$('journeyStory').focus({preventScroll:true})}
 const tuneIntroductions={
@@ -71,44 +71,87 @@ const tuneIntroductions={
  gymnopedie:'稀疏的低音与和弦托着缓慢的旋律。'
 };
 
+const sceneIntroductions={
+ kitchen:['炉边摆着勺子和食材，锅里的汤正慢慢冒泡。','沿着锅边拖动勺子，或轻点一下。搅出的声音会留在捏珠小曲里。'],
+ downstairs:['楼下的小路有一串脚印，影子斜斜地落在路面上。','轻点脚印走一步，或沿着小路拖动脚印，听几步连在一起的节奏。'],
+ shade:['树枝垂在小路上方，叶子之间透进一块块光斑。','轻碰叶尖，或拖着枝条晃一晃，让每一次触碰给小曲添一个音。'],
+ court:['球场边线旁放着一颗球，前面留出一块空地。','轻拍手绘球，看它弹起再落下。试试隔一拍再拍，听节奏怎么变。'],
+ book:['书架前摊着一本书，翻开的纸页旁还有空白。','点一下书页留一个音。想停一拍时，点「留一小段空白」，把这个停顿也编进去。'],
+ window:['窗边有一架折好的纸飞机，窗外留着一片开阔的天空。','轻点纸飞机，或拖着它划过一条路线再松手，把这一声留进小曲。'],
+ water:['水面近处有一颗水滴，远处倒映着岸边的轮廓。','点水滴，或在水面物件上拖动，看涟漪一圈圈散开，听触碰留下的音。']
+};
+
 function openJourneySetup(){
  const dialog=$('journeySetup');
- const form=$('journeySelection');
+ const scenes=$('journeySelection');
+ const tunes=$('journeyTunes');
  const intro=$('journeyGameIntro');
- const scene=$('setupScene');
  const tune=$('setupTune');
- const chosenScene=()=>LIFE_MODES.find(item=>item.id===scene.value);
+ const audio=$('setupTuneAudio');
+ let sceneIndex=0;
+ const chosenScene=()=>LIFE_MODES[sceneIndex];
  const chosenTune=()=>LIFE_TUNES.find(item=>item.id===tune.value);
 
- scene.length=1;
- tune.length=1;
- scene.selectedIndex=0;
- tune.selectedIndex=0;
- $('setupSceneHint').textContent='';
- $('setupTuneHint').textContent='';
- for(const item of LIFE_MODES)scene.add(new Option(item.name+' · '+item.title,item.id));
- for(const item of LIFE_TUNES)tune.add(new Option(item.name,item.id));
- scene.onchange=()=>{$('setupSceneHint').textContent=chosenScene()?.hint||''};
- tune.onchange=()=>{$('setupTuneHint').textContent=tuneIntroductions[tune.value]||''};
+ tune.replaceChildren(...LIFE_TUNES.map(item=>new Option(item.name,item.id)));
 
- function showSelection(){
-  dialog.setAttribute('aria-labelledby','journeySelectionTitle');
-  form.hidden=false;
-  intro.hidden=true;
-  scene.focus();
+ function stopPreview(){
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
  }
 
- form.onsubmit=event=>{
+ function showPage(page,title){
+  if(page!==tunes)stopPreview();
+  for(const section of [scenes,tunes,intro])section.hidden=section!==page;
+  dialog.setAttribute('aria-labelledby',title);
+  dialog.scrollTop=0;
+  $(title).focus();
+ }
+
+ function renderScene(){
+  const item=chosenScene();
+  const [description,task]=sceneIntroductions[item.id];
+  $('setupSceneImage').src=DrawnArt.url('scene-'+item.id+'.webp');
+  $('setupSceneName').textContent=item.name+' · '+item.title;
+  $('setupSceneDescription').textContent=description;
+  $('setupSceneTask').textContent=task;
+  $('setupScenePage').textContent=(sceneIndex+1)+' / '+LIFE_MODES.length;
+  $('setupScenePrev').disabled=sceneIndex===0;
+  $('setupSceneNext').disabled=sceneIndex===LIFE_MODES.length-1;
+ }
+
+ function changeScene(offset){
+  sceneIndex+=offset;
+  renderScene();
+  const other=offset<0?'setupSceneNext':'setupScenePrev';
+  if(sceneIndex===0||sceneIndex===LIFE_MODES.length-1)$(other).focus();
+ }
+
+ function renderTune(){
+  const item=chosenTune();
+  $('setupTuneHint').textContent=tuneIntroductions[item.id];
+  audio.src=new URL('./previews/'+item.id+'.mp3',import.meta.url);
+ }
+
+ function showTunes(){
+  $('setupSelectedScene').textContent='已选场景 · '+chosenScene().name;
+  renderTune();
+  showPage(tunes,'journeyTunesTitle');
+ }
+
+ $('setupScenePrev').onclick=()=>changeScene(-1);
+ $('setupSceneNext').onclick=()=>changeScene(1);
+ $('setupChooseScene').onclick=showTunes;
+ $('setupBack').onclick=showTunes;
+ $('setupBackToScenes').onclick=()=>showPage(scenes,'journeySelectionTitle');
+ tune.onchange=renderTune;
+ dialog.onclose=()=>{if(!dialog.open)stopPreview()};
+
+ tunes.onsubmit=event=>{
   event.preventDefault();
-  const selectedScene=chosenScene(),selectedTune=chosenTune();
-  if(!selectedScene||!selectedTune)return;
-  $('setupSummary').textContent=selectedScene.name+' · '+selectedTune.name;
-  dialog.setAttribute('aria-labelledby','journeyGameTitle');
-  form.hidden=true;
-  intro.hidden=false;
-  $('journeyGameTitle').focus();
+  $('setupSummary').textContent=chosenScene().name+' · '+chosenTune().name;
+  showPage(intro,'journeyGameTitle');
  };
- $('setupBack').onclick=showSelection;
 
  for(const [buttonId,phase] of [['setupCatch','catch'],['setupSqueeze','compose']]){
   $(buttonId).onclick=()=>{
@@ -130,7 +173,8 @@ function openJourneySetup(){
  $('setupOpen').onclick=()=>{
   if(dialog.open)return;
   dialog.showModal();
-  showSelection();
+  renderScene();
+  showPage(scenes,'journeySelectionTitle');
  };
  $('setupOpen').click();
 }
