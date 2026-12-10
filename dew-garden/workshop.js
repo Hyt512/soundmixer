@@ -1,33 +1,159 @@
-import {stop,beginWorkshopMix} from './mix.js?v=workshop-1';
-const $=id=>document.getElementById(id),KEY='dew-workshop-v1';
+import {stop,beginWorkshopMix} from './mix.js?v=cow-cover-2';
+const $=id=>document.getElementById(id),KEY='dew-workshop-v2';
 const stages=[
- {id:'garden',name:'珠落玉盘',url:'./garden/index.html?workshop=1',purpose:'先有一点回响',prompt:'想捏就捏，想听就听。这一段，先找到愿意停留的一下。',guide:'点「开启花园」。大珠可以点四下碎壳，再揉捏软芯；小珠随音乐流过。你也可以只听。',question:'想带走哪一点感觉？',options:['轻一点','慢一点','只听也很好'],next:'接下来，有一位不赶时间的听众。',heading:'一颗珠子，\n变成一声回应。',body:'刚才，是手碰到了声音。\n接下来，让一头不评判的牛，听听你的节奏。',invite:'弹一声、停一会儿，都算你的表达。',action:'去给牛弹两下'},
- {id:'pasture',name:'对牛弹琴',url:'./garden/cow-piano.html?look=ink&workshop=1',purpose:'表达，不必表现好',prompt:'牛不打分，谱子会等你。试试弹一声，再留一点空白。',guide:'自由按琴键，或点「开始跟弹」。跟弹时按对当前音，谱子才往前走，没有时间限制。喂一口草，听听牛的回应。',question:'你想保留怎样的相处方式？',options:['不用赶节奏','有人回应就好','留一点空白'],next:'把这一声，放回熟悉的生活。',heading:'琴声，\n也可以出门走走。',body:'不必一直坐在琴前。\n翻书、煮汤、在树下停一下，日常也能接住一段旋律。',invite:'下一段，走进原照片里的生活小角落。',action:'带着琴声去日常'},
- {id:'daily',name:'日常共奏',url:'./daily.html?workshop=1',purpose:'把目光交回一点生活',prompt:'从树荫出发，顺着日常小路走。碰照片里的手绘物件，给旋律加一声。',guide:'照片保持原样，白色手绘物件可以点。厨房勺子可以拖着搅；球会弹起，水面会散出手绘涟漪。场景一张接一张走过，也随时可以停。',question:'哪一刻，是你想带回去的？',options:['树荫下','书架间','厨房里','球场边','窗边','水面上'],next:'最后，把「我喜欢」调成一段具体的声音。',heading:'把一小段生活，\n调进自己的杯子。',body:'同一个场景，可以有不同的声音。\n把想要的轻重和快慢说出来，让另一位聆听者替你调一调。',invite:'先说需求，再听两版。不同的选择，也能聊一聊。',action:'去调配自己的声音'},
- {id:'mix',name:'调配',purpose:'我的偏好，值得被听见',prompt:'把前面留住的感觉交给调配员。可两人轮流扮演调配者与聆听者；一个人也能试。',guide:'先写需求，再调配 A/B 两版，交给聆听者盲选，最后一起揭晓。先复述对方的需求，再动滑杆。两人的选择不同，不代表谁听错了。'}
+ {
+  "id": "garden",
+  "name": "日常玉盘",
+  "url": "./garden/index.html?workshop=1&life=1",
+  "purpose": "在日常里留一句旋律",
+  "prompt": "先接玉盘，找到喜欢的名曲；再捏珠编出一首 16 小节的小曲，带去给牛弹。",
+  "guide": "选一首熟悉小曲，再点手绘场景里的手绘物件。厨房搅汤、楼下踩影子、树荫碰叶子、球场拍球、书架翻页、窗边放飞机、水面点涟漪。捏珠仍是四下碎壳后揉泥；触碰会编成 16 小节，有主题、变化和收尾，整首带去下一段。",
+  "question": "这段小曲，你希望怎样被听见？",
+  "options": [
+   "轻一点",
+   "慢一点",
+   "只听也很好"
+  ],
+  "next": "这一段旋律，有一位听众。",
+  "heading": "带上你的小曲，\n和牛排练三小段。",
+  "body": "先试一个舒服的伴奏，再轮流接奏，最后弹出今天的心情。\n三段用同一首小曲，你的选择会带进最后调配。",
+  "invite": "没有动手也可以，带着完整的名曲节选去听听。",
+  "action": "带着小曲，去和牛排练"
+ },
+ {
+  "id": "pasture",
+  "name": "和牛合奏",
+  "url": "./garden/cow-piano.html?look=ink&workshop=1&life=1",
+  "purpose": "听见自己留下的那一句",
+  "prompt": "和牛依次做三件事：试伴奏、一人一句、弹今天的心情。选择会一起带进调配。",
+  "guide": "先试听并选一个伴奏，再让牛先弹名曲、你用自己的小曲接奏；可以跟着琴谱弹，也可以一键接一句。最后把合奏放进厨房、楼下或树荫，选轻一点、慢一点或多留白。这份伴奏、轮流编排和心情设置会直接带去调配。",
+  "question": "这一句，想怎样再调一调？",
+  "options": [
+   "留一点空白",
+   "不用赶节奏",
+   "有人回应就好"
+  ],
+  "next": "最后，把同一段旋律调成自己喜欢的声音。",
+  "heading": "同一段小曲，\n可以有自己的口味。",
+  "body": "你和牛已经选过伴奏、轮流接过旋律，也决定了今天的声音。\n下一段直接从这份合奏开始；音色、和弦、速度和留白都会保留，再比较两种调配。",
+  "invite": "两人轮换调配与聆听。旋律相同，听听口味怎样变化。",
+  "action": "调配刚才这一首"
+ },
+ {
+  "id": "mix",
+  "name": "调配同一首",
+  "purpose": "我的偏好，值得被听见",
+  "prompt": "两版都使用刚才那句旋律。先复述需求，再调音色、速度和轻重；最后盲听比较。",
+  "guide": "需求卡已经带来日常场景、偏好和那段真实旋律。两版使用相同音符与停顿，只改变表达方式。一人调、另一人盲听，再交换。不同的选择不代表谁错了。"
+ }
 ];
-const fresh=()=>({version:1,started:false,furthest:0,notes:['','',''],collected:[false,false,false],dailyScene:'',instrument:'',mixStarted:false,result:null});
-let state=fresh();try{const value=JSON.parse(sessionStorage.getItem(KEY));if(value?.version===1&&Array.isArray(value.notes)&&Array.isArray(value.collected))state={...state,...value,furthest:Math.max(0,Math.min(3,Number(value.furthest)||0))}}catch{}
+const fresh=()=>({version:2,parcel:null,started:false,furthest:0,notes:['','',''],collected:[false,false,false],dailyScene:'',instrument:'',mixStarted:false,result:null});
+let state=fresh();try{const value=JSON.parse(sessionStorage.getItem(KEY));if(value?.version===2&&Array.isArray(value.notes)&&Array.isArray(value.collected))state={...state,...value,furthest:Math.max(0,Math.min(2,Number(value.furthest)||0))}}catch{}
 let route={kind:'welcome',index:0},retireTimer,storyCleanup=()=>{},lastScene='';
-const t=window.DewLanguage.translate;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 function go(kind,index=0){const hash=kind==='welcome'?'#welcome':kind==='end'?'#takeaway':`#${kind}-${index+1}`;if(location.hash===hash)render();else location.hash=hash}
 function pause(){stop();const frame=$('scene').querySelector('iframe');frame?.contentWindow?.postMessage({type:'dew-workshop',action:'pause'},location.origin)}
 function retire(){pause();const frame=$('scene').querySelector('iframe');if(frame){clearTimeout(retireTimer);retireTimer=setTimeout(()=>frame.remove(),500)}}
-function parse(){const match=location.hash.match(/^#(play|between)-(\d)$/);if(match){let i=Number(match[2])-1;if(i>=0&&i<4&&state.started&&i<=state.furthest)return{kind:match[1],index:i};}if(location.hash==='#takeaway'&&state.started&&state.furthest===3)return{kind:'end',index:3};return{kind:'welcome',index:0}}
-function frame(index){const item=stages[index];$('scene').hidden=index===3;$('mix-panel').hidden=index!==3;if(index===3){$('scene').replaceChildren();if(!state.mixStarted){const scene=state.notes[2]||state.dailyScene||'独处时';const note=state.notes.slice(0,2).filter(Boolean).join('，');beginWorkshopMix({scene,note:note||'想听得舒适一些，先轻轻试。',slow:note.includes('慢')||note.includes('节奏')});state.mixStarted=true;save()}$('workshopBrief').textContent='从前面带来的需求：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'先轻轻试，听听哪种更合适')+'。想放回的场景：'+(state.notes[2]||state.dailyScene||'在需求卡里慢慢写')+'。';return}const existing=$('scene').querySelector('iframe');if(existing?.dataset.stage===item.id)return;const f=document.createElement('iframe');f.dataset.stage=item.id;f.title=item.name;f.src=item.url;f.allow='autoplay';$('scene').replaceChildren(f)}
-const cup=`<path d="M174 177q72-21 146 0l-21 176q-53 19-104 0Z"/><ellipse cx="247" cy="178" rx="73" ry="14"/><path d="m281 179 34-99 12 4-33 97M188 267q54 15 121 0M197 328q49 17 103 0"/><path d="M195 357q57 15 112-2m-123 11q71 20 135-1" stroke-width="1.3"/>`;
-function littlePerson(x,y,scale=1){return `<g transform="translate(${x} ${y}) scale(${scale})"><circle cx="0" cy="0" r="10"/><path d="M-9-3q2-14 14-6l6 9-20-3M-7 10l-4 25 18 3 2-24Zm-2 11-17 12m30-12 13-10M-7 38l-9 22m22-21 6 23m-30-2h10m9 2h11"/></g>`}
-function collage(index=-1){const count=index<0?0:index+1;let image='',extra='';if(index===0)image='<img class="story-cow" src="garden/sketch-cow.png" alt="下一段听琴的手绘牛">';if(index===1)image='<img class="story-photo" src="daily-photos/window.jpg" alt="下一段日常共奏的窗边原照片">';if(index===2)image='<img class="story-photo" src="daily-photos/kitchen.jpg" alt="从厨房日常带来的原照片">';if(index===0)extra='<path d="M68 332h99l-5 35H61Zm6 7v24m15-23v23m14-23v23m14-23v23m14-23v23m14-23v23"/>';if(index===1)extra='<path d="M67 85q-10-17 9-21 8-24 26-9 20-19 30 1 22 1 18 22l-83 7"/>';if(index===2)extra='<path d="M82 206h58l-9 74H94Zm5 38h47M351 217h59l-9 74h-37Zm4 31h47"/><path d="M139 248q35-42 73-12m88 0q31-31 55 9" stroke-dasharray="3 8"/>';return `<div class="story-collage">${image}<span class="story-words">${index<0?'慢慢来。\n这一杯，装一点生活。':['这一声，\n有人在听。','日常，\n也有下一句。','不同的口味，\n都可以。'][index]}</span><svg viewBox="0 0 480 440" aria-hidden="true">${index===0?'':cup}${Array.from({length:count},(_,i)=>`<circle cx="${218+i*22}" cy="${337-i%2*9}" r="8" fill="#333"/>`).join('')}${extra}${littlePerson(150,302,.65)}${littlePerson(331,96,.6)}<path d="M125 355q-43 21-23 45t57-6m-5-15-8 17 19-1"/><path d="M348 378q32-21 56-6" stroke-width="1.3"/></svg>${index>=0?'<button class="story-bead" type="button" aria-label="把这一颗声音珠放进杯子">♪</button>':''}<span class="story-margin">${index<0?'不用装满，\n留白也很好。':'碰一下声音珠，\n放进杯子里。'}</span></div>`}
+function parse(){const match=location.hash.match(/^#(play|between)-(\d)$/);if(match){let i=Number(match[2])-1;if(i>=0&&i<stages.length&&state.started&&i<=state.furthest)return{kind:match[1],index:i};}if(location.hash==='#takeaway'&&state.started&&state.furthest===stages.length-1)return{kind:'end',index:stages.length-1};return{kind:'welcome',index:0}}
+function frame(index){const item=stages[index];$('scene').hidden=index===stages.length-1;$('mix-panel').hidden=index!==stages.length-1;if(index===stages.length-1){$('scene').replaceChildren();if(!state.mixStarted){const scene=state.notes[2]||state.dailyScene||'独处时';const note=state.notes.slice(0,2).filter(Boolean).join('，');beginWorkshopMix({melody:state.parcel,scene,note:note||'想听得舒适一些，先轻轻试。',slow:note.includes('慢')||note.includes('节奏')});state.mixStarted=true;save()}$('workshopBrief').textContent='从前面带来的需求：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'先轻轻试，听听哪种更合适')+'。想放回的场景：'+(state.notes[2]||state.dailyScene||'在需求卡里慢慢写')+'。';return}const existing=$('scene').querySelector('iframe');if(existing?.dataset.stage===item.id)return;const f=document.createElement('iframe');f.dataset.stage=item.id;f.title=item.name;const frameUrl=new URL(item.url,location.href);frameUrl.searchParams.set('v','cow-cover-2');f.src=frameUrl.href;f.allow='autoplay';$('scene').replaceChildren(f)}
+function collage(index=-1){return '<div class="story-collage '+(index===0?'cow-listening':'')+'">'+(index===0?'':'<img class="story-illustration" src="'+DrawnArt.url(index<0?'cover-cow-catching.webp':'story-mixer.webp')+'" alt="">')+(index===0?'<img class="story-cow" src="garden/sketch-cow.png" alt="下一段听琴的手绘牛">':'')+'<span class="story-words">'+(index<0?'慢慢接。\n让一颗声音，落进日常。':['这一声，\n有人在听。','日常，\n也有下一句。','不同的口味，\n都可以。'][index])+'</span>'+(index>=0?'<button class="story-bead" type="button" aria-label="收好这一颗声音珠">'+DrawnArt.html('pearl')+'</button>':'')+'<span class="story-margin">'+(index<0?'不用每颗都接住。\n留几声喜欢的就好。':'碰一下声音珠，\n带去下一段。')+'</span></div>'}
 function setStory(html){storyCleanup();$('journeyStory').innerHTML=html;$('journeyStory').scrollTop=0;$('journeyStory').focus({preventScroll:true})}
-function welcome(){setStory(`<div class="story-spread"><section class="story-copy"><p class="story-kicker">一条慢慢走的声音小路</p><h1>把注意力，\n借给一点生活。</h1><p>从一颗珠子，到一位听众；\n从熟悉的日常，到你愿意带走的声音。</p><p class="story-invite">玉盘 · 对牛弹琴 · 日常共奏 · 调配</p><p class="story-smallprint">这是一次声音探索与交流活动。音量从舒适、轻柔开始，随时能暂停、跳过互动或休息。它不用于诊断或治疗耳鸣。</p><button class="story-action" id="beginJourney">从第一颗珠开始</button>${state.started?'<button class="story-secondary" id="resumeJourney">回到上次走到的地方</button>':''}<button class="facilitator-link" id="facilitator">主持人：看看这条小路怎么带</button></section>${collage()}</div>`);$('beginJourney').onclick=()=>{state=fresh();state.started=true;save();go('play',0)};if($('resumeJourney'))$('resumeJourney').onclick=()=>go('play',state.furthest);$('facilitator').onclick=facilitator}
-function between(index){if(index===3){ending();return}const item=stages[index];setStory(`<div class="story-spread"><section class="story-copy"><p class="story-kicker">${esc(item.next)}</p><h1>${esc(item.heading)}</h1><p>${esc(item.body)}</p><p class="story-choice-label">${esc(item.question)} · 可以不选</p><div class="story-options">${item.options.map((text,i)=>`<button type="button" data-option="${i}" aria-pressed="${state.notes[index]===text}">${esc(text)}</button>`).join('')}</div><p class="story-note-status" id="noteStatus">${state.notes[index]?'已留住：'+esc(state.notes[index]):'不急着总结，留白也可以。'}</p><p class="story-invite">${esc(item.invite)}</p><button class="story-action" id="continueJourney">${esc(item.action)}</button><br><button class="story-secondary" id="backToGame">再留在刚才一会儿</button></section>${collage(index)}</div>`);document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{const chosen=item.options[+b.dataset.option];state.notes[index]=state.notes[index]===chosen?'':chosen;save();document.querySelectorAll('[data-option]').forEach(p=>p.setAttribute('aria-pressed',String(item.options[+p.dataset.option]===state.notes[index])));$('noteStatus').textContent=state.notes[index]?'已留住：'+state.notes[index]:'不急着总结，留白也可以。'});$('continueJourney').onclick=()=>{state.furthest=Math.max(state.furthest,index+1);save();go('play',index+1)};$('backToGame').onclick=()=>go('play',index);wireBead(index)}
-function wireBead(index){const bead=document.querySelector('.story-bead'),collage=bead.parentElement;let active=null,moved=false;if(state.collected[index])bead.classList.add('collected');function collect(){state.collected[index]=true;save();bead.classList.remove('dragging');bead.classList.add('collected');bead.setAttribute('aria-label','这颗声音珠已放进杯子');$('noteStatus').textContent='收好这一声。不用装满，继续走就好。'}bead.onclick=()=>{if(!moved)collect();moved=false};bead.onpointerdown=e=>{const r=bead.getBoundingClientRect();active={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;bead.setPointerCapture(e.pointerId)};bead.onpointermove=e=>{if(!active)return;if(Math.hypot(e.clientX-active.x,e.clientY-active.y)<5)return;moved=true;const b=collage.getBoundingClientRect();bead.classList.add('dragging');bead.style.left=(e.clientX-b.left-20)+'px';bead.style.top=(e.clientY-b.top-20)+'px'};bead.onpointerup=e=>{if(!active)return;active=null;const b=collage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(moved&&x>.34&&x<.72&&y>.38&&y<.88)collect();else{bead.classList.remove('dragging');bead.style.left='';bead.style.top=''}};bead.onpointercancel=()=>{active=null;bead.classList.remove('dragging');bead.style.left='';bead.style.top=''};storyCleanup=()=>{bead.onpointermove=null}}
-function recipe(){if(!state.result)return '这次没有留下调配结果。想再听时，可以回到调配环节慢慢试。';const r=state.result,v=['钢琴','长笛','竖琴','弦乐'][r.mix.voice]||'钢琴';return `${r.track} · ${v} · ${r.mix.bpm} BPM · ${r.mix.meter}/4 拍 · 重拍 ${r.mix.accent}% · 低音 ${r.mix.bass}%`}
-function ending(){setStory(`<section class="story-summary"><p class="story-kicker">不必带走所有声音，带走一点自己的偏好就好。</p><h1>这一杯，\n有一点自己的味道。</h1><div class="summary-paper"><h2><span class="note-mark">♪</span>我的声音小纸条</h2><p>我想保留：${esc(state.notes.slice(0,2).filter(Boolean).join('，')||'留一点空白，之后再慢慢发现。')}</p><p>我想放回的日常：${esc(state.notes[2]||state.dailyScene||'还没决定，也很好。')}</p><p class="recipe">${esc(recipe())}</p><p class="story-smallprint">这是一张本次体验的偏好记录，不是耳鸣改善或听力测试结果。偏好保存在本机，不会上传。</p></div><p>愿意的话，和身边的人说一句：<br>「我想在 ______ 的时候，听到 ______ 一点的声音。」</p><div class="summary-actions"><button id="downloadNote" class="story-action">带走这张小纸条</button><button id="returnMix" class="story-secondary">再调一小会儿</button><button id="startAgain" class="story-secondary">再走一遍小路</button></div><button class="facilitator-link" id="facilitator">主持人：看看收尾讨论</button><p id="downloadStatus" role="status" class="story-smallprint"></p></section>`);$('downloadNote').onclick=()=>{const text=['我的声音小纸条','我想保留：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'留一点空白'),'想放回的日常：'+(state.notes[2]||state.dailyScene||'还没决定'),recipe(),'这是一张声音偏好记录，不是耳鸣改善或听力测试结果。'].map(t).join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=t('我的声音小纸条.txt');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('downloadStatus').textContent='小纸条已交给浏览器下载。'};$('returnMix').onclick=()=>go('play',3);$('startAgain').onclick=()=>go('welcome');$('facilitator').onclick=facilitator}
-function facilitator(){$('guideContent').innerHTML=`<h2>四段小路，一次被听见的练习。</h2><p>建议 20–30 分钟，可由主持人按现场状态缩短或延长。没有强制停留时间，两人搭档或独自体验都可以。</p><ol><li><b>玉盘 · 安顿与回应（约 3–5 分钟）</b><br>让参与者试着捏一下，也试试停手。问：「刚才哪一下，你愿意多留一会儿？」</li><li><b>对牛弹琴 · 不评判的表达（约 4–6 分钟）</b><br>让一人弹、另一人听，不纠正演奏。问：「有人接住你的节奏，是什么感觉？」</li><li><b>日常共奏 · 回到具体生活（约 4–6 分钟）</b><br>从照片里的物件入手，不要求讲病史。问：「你想把这样的声音放回哪一刻？」</li><li><b>调配 · 偏好协商（约 6–8 分钟）</b><br>两人轮换调配者与聆听者。调配前先复述需求；盲听后讨论差异，不判断谁对。最后把偏好写成一句话。</li></ol><p>观察的是能否自在停手、说出偏好、听见彼此的不同。不要把互动次数、弹对多少或自述变化当作疗效。</p><p>声音保持个人舒适水平，随时能暂停或选择无声参与。这是声音探索与交流活动，不替代专业诊疗。</p><p>设计边界参考：<a href="https://www.nidcd.nih.gov/health/tinnitus" target="_blank" rel="noopener">NIDCD 耳鸣说明</a>、<a href="https://www.healthquality.va.gov/guidelines/CD/tinnitus/" target="_blank" rel="noopener">VA/DoD 耳鸣指南</a>。这些资料不能证明本游戏具有治疗效果。</p>`;$('guideDialog').showModal()}
-function render(){route=parse();storyCleanup();storyCleanup=()=>{};const playing=route.kind==='play';$('journeyStory').hidden=playing;$('journeyPlay').hidden=!playing;document.querySelectorAll('#journeySteps li').forEach((li,i)=>{li.classList.toggle('passed',state.started&&i<route.index);if(state.started&&i===route.index&&route.kind!=='welcome')li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});document.title=playing?stages[route.index].name+' · 露间工作坊':'露间 · 一条慢慢走的声音小路';if(!playing){retire();if(route.kind==='welcome')welcome();else if(route.kind==='end')ending();else between(route.index)}else{clearTimeout(retireTimer);$('journeyPrompt').textContent=stages[route.index].prompt;$('journeyBack').textContent=route.index===0?'回到出发页':'回看上一段';$('journeyNext').textContent=route.index===3?'收好自己的声音小纸条':'把这一小段带走';frame(route.index)}$('journeyStatus').textContent=playing?'现在来到'+stages[route.index].name:'给这一段留一点空白。'}
-$('journeyNext').onclick=()=>go(route.index===3?'end':'between',route.index);$('journeyBack').onclick=()=>route.index===0?go('welcome'):go('between',route.index-1);$('journeyRest').onclick=()=>{pause();$('restDialog').showModal()};$('restReturn').onclick=()=>$('restDialog').close();$('journeyGuide').onclick=()=>{$('guideContent').innerHTML=`<p class="story-kicker">${esc(stages[route.index].purpose)}</p><h2>${esc(stages[route.index].name)}</h2><p>${esc(stages[route.index].guide)}</p><p>想停就停，没有完成门槛。</p>`;$('guideDialog').showModal()};$('guideClose').onclick=()=>$('guideDialog').close();
-window.addEventListener('hashchange',render);window.addEventListener('pagehide',pause);window.addEventListener('message',e=>{const f=$('scene').querySelector('iframe');if(e.origin!==location.origin||e.source!==f?.contentWindow||e.data?.type!=='dew-workshop')return;if(e.data.event==='daily-scene'&&stages[2].options.includes(e.data.value)){state.dailyScene=e.data.value;save()}if(e.data.event==='instrument'&&['piano','violin'].includes(e.data.value)){state.instrument=e.data.value;save()}});document.addEventListener('workshop:mix-result',e=>{state.result=e.detail;save();$('journeyFootnote').textContent='两版已揭晓，想聊一聊或收好小纸条都可以。'});
+const tuneIntroductions={
+ moonlight:'低音上方反复流动的三连音，带出安静、连贯的旋律。',
+ bach:'从低音到高音依次展开和弦，形成均匀的律动。',
+ ode:'旋律大多沿着相邻的音级移动，节奏平稳，容易跟唱。',
+ clairDeLune:'柔和的和弦在长短不一的停顿间浮现。',
+ mozart:'熟悉的小星星旋律，适合听同一主题如何重复和变化。',
+ mozartAdagio:'慢板主题像一段舒展的歌，旋律有宽阔的起伏。',
+ blueDanube:'三拍子的圆舞曲，旋律轻轻扬起再落回。',
+ traumerei:'舒缓的乐句带着细微的起伏，像轻声哼唱。',
+ gymnopedie:'稀疏的低音与和弦托着缓慢的旋律。'
+};
+
+function openJourneySetup(){
+ const dialog=$('journeySetup');
+ const form=$('journeySelection');
+ const intro=$('journeyGameIntro');
+ const scene=$('setupScene');
+ const tune=$('setupTune');
+ const chosenScene=()=>LIFE_MODES.find(item=>item.id===scene.value);
+ const chosenTune=()=>LIFE_TUNES.find(item=>item.id===tune.value);
+
+ scene.length=1;
+ tune.length=1;
+ scene.selectedIndex=0;
+ tune.selectedIndex=0;
+ $('setupSceneHint').textContent='';
+ $('setupTuneHint').textContent='';
+ for(const item of LIFE_MODES)scene.add(new Option(item.name+' · '+item.title,item.id));
+ for(const item of LIFE_TUNES)tune.add(new Option(item.name,item.id));
+ scene.onchange=()=>{$('setupSceneHint').textContent=chosenScene()?.hint||''};
+ tune.onchange=()=>{$('setupTuneHint').textContent=tuneIntroductions[tune.value]||''};
+
+ function showSelection(){
+  dialog.setAttribute('aria-labelledby','journeySelectionTitle');
+  form.hidden=false;
+  intro.hidden=true;
+  scene.focus();
+ }
+
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const selectedScene=chosenScene(),selectedTune=chosenTune();
+  if(!selectedScene||!selectedTune)return;
+  $('setupSummary').textContent=selectedScene.name+' · '+selectedTune.name;
+  dialog.setAttribute('aria-labelledby','journeyGameTitle');
+  form.hidden=true;
+  intro.hidden=false;
+  $('journeyGameTitle').focus();
+ };
+ $('setupBack').onclick=showSelection;
+
+ for(const [buttonId,phase] of [['setupCatch','catch'],['setupSqueeze','compose']]){
+  $(buttonId).onclick=()=>{
+   const selectedScene=chosenScene(),selectedTune=chosenTune();
+   state={
+    ...fresh(),started:true,selectedAtWelcome:true,dailyScene:selectedScene.name,
+    parcel:{
+     mode:selectedScene.id,scene:selectedScene.name,name:selectedTune.name,
+     baseId:selectedTune.id,theme:selectedTune.name,bpm:selectedTune.bpm,
+     notes:lifeCompose(selectedTune.id),gestures:[],composed:true,phase,source:'touch'
+    }
+   };
+   save();
+   dialog.close();
+   $('scene').replaceChildren();
+   go('play',0);
+  };
+ }
+ $('setupOpen').onclick=()=>{
+  if(dialog.open)return;
+  dialog.showModal();
+  showSelection();
+ };
+ $('setupOpen').click();
+}
+
+function needsComposition(){
+ return !state.selectedAtWelcome&&state.parcel?.phase!=='compose';
+}
+
+function gardenNextLabel(){
+ if(needsComposition())return '选这首，开始捏捏编曲';
+ return state.parcel?.phase==='compose'?'把我的完整小曲带给牛':'把这首曲子带给牛';
+}
+
+function welcome(){setStory(`<div class="story-spread"><section class="story-copy"><p class="story-kicker">一条慢慢走的声音小路</p><h1>把注意力，\n借给一点生活。</h1><p>在厨房、楼下、树荫和球场旁，留下一句小曲；\n把同一句弹给牛，再调成自己喜欢的声音。</p><p class="story-invite">日常玉盘 · 和牛合奏 · 调配同一首</p><p class="story-smallprint">这是一次声音探索与交流活动。音量从舒适、轻柔开始，随时能暂停、跳过互动或休息。它不用于诊断或治疗耳鸣。</p><button class="story-action" id="setupOpen">选择场景和曲目</button>${state.started?'<button class="story-secondary" id="resumeJourney">回到上次走到的地方</button>':''}<button class="facilitator-link" id="facilitator">主持人：看看这条小路怎么带</button></section>${collage()}</div>`);openJourneySetup();if($('resumeJourney'))$('resumeJourney').onclick=()=>go('play',state.furthest);$('facilitator').onclick=facilitator}
+function between(index){if(index===stages.length-1){ending();return}const item=stages[index];setStory(`<div class="story-spread"><section class="story-copy"><p class="story-kicker">${esc(item.next)}</p><h1>${esc(item.heading)}</h1><p>${esc(item.body)}</p><p class="story-invite">${state.parcel?esc(state.parcel.name)+'：'+state.parcel.notes.slice(0,8).map(n=>n.midi===null?'·':({60:'1',62:'2',64:'3',65:'4',67:'5',69:'6',71:'7',72:'1̇'}[n.midi]||'♪')).join(' ')+' … · 16 小节 / 64 音':'这一小句，等你慢慢留下。'}</p><p class="story-choice-label">${esc(item.question)} · 可以不选</p><div class="story-options">${item.options.map((text,i)=>`<button type="button" data-option="${i}" aria-pressed="${state.notes[index]===text}">${esc(text)}</button>`).join('')}</div><p class="story-note-status" id="noteStatus">${state.notes[index]?'已留住：'+esc(state.notes[index]):'不急着总结，留白也可以。'}</p><p class="story-invite">${esc(item.invite)}</p>${index===1&&state.parcel?.rehearsal?'<p class="story-invite">从牛旁带来的：'+esc(lifeCowBrief(state.parcel))+'</p>':''}<button class="story-action" id="continueJourney">${esc(item.action)}</button><br><button class="story-secondary" id="backToGame">再留在刚才一会儿</button></section>${collage(index)}</div>`);document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{const chosen=item.options[+b.dataset.option];state.notes[index]=state.notes[index]===chosen?'':chosen;save();document.querySelectorAll('[data-option]').forEach(p=>p.setAttribute('aria-pressed',String(item.options[+p.dataset.option]===state.notes[index])));$('noteStatus').textContent=state.notes[index]?'已留住：'+state.notes[index]:'不急着总结，留白也可以。'});$('continueJourney').onclick=()=>{state.furthest=Math.max(state.furthest,index+1);save();go('play',index+1)};$('backToGame').onclick=()=>go('play',index);wireBead(index)}
+function wireBead(index){const bead=document.querySelector('.story-bead'),collage=bead.parentElement;let active=null,moved=false;if(state.collected[index])bead.classList.add('collected');function collect(){state.collected[index]=true;save();bead.classList.remove('dragging');bead.classList.add('collected');bead.setAttribute('aria-label','这颗声音珠已收好');$('noteStatus').textContent='收好这一声。不用装满，继续走就好。'}bead.onclick=()=>{if(!moved)collect();moved=false};bead.onpointerdown=e=>{const r=bead.getBoundingClientRect();active={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;bead.setPointerCapture(e.pointerId)};bead.onpointermove=e=>{if(!active)return;if(Math.hypot(e.clientX-active.x,e.clientY-active.y)<5)return;moved=true;const b=collage.getBoundingClientRect();bead.classList.add('dragging');bead.style.left=(e.clientX-b.left-20)+'px';bead.style.top=(e.clientY-b.top-20)+'px'};bead.onpointerup=e=>{if(!active)return;active=null;const b=collage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(moved&&x>.34&&x<.72&&y>.38&&y<.88)collect();else{bead.classList.remove('dragging');bead.style.left='';bead.style.top=''}};bead.onpointercancel=()=>{active=null;bead.classList.remove('dragging');bead.style.left='';bead.style.top=''};storyCleanup=()=>{bead.onpointermove=null}}
+function recipe(){if(!state.result)return '这次没有留下调配结果。想再听时，可以回到调配环节慢慢试。';const r=state.result,v=['钢琴','长笛','竖琴','弦乐'][r.mix.voice]||'钢琴';return `${r.track} · ${v} · ${r.mix.bpm} BPM · ${r.mix.meter}/4 拍 · 重拍 ${r.mix.accent}% · 旋律音量 ${r.mix.melody??70}% · 和弦音色 ${["钢琴","长笛","竖琴","弦乐"][r.mix.chordVoice??0]} · ${r.mix.pattern===1?"流动的分解和弦":"铺开的长和弦"} · 和弦音量 ${r.mix.chords??48}% · 低音音量 ${r.mix.bass}%`}
+function ending(){setStory(`<section class="story-summary"><p class="story-kicker">不必带走所有声音，带走一点自己的偏好就好。</p><h1>这一杯，\n有一点自己的味道。</h1><div class="summary-paper"><h2><span class="note-mark">♪</span>我的声音小纸条</h2><p>我想保留：${esc(state.notes.slice(0,2).filter(Boolean).join('，')||'留一点空白，之后再慢慢发现。')}</p><p>我想放回的日常：${esc(state.notes[2]||state.dailyScene||'还没决定，也很好。')}</p><p class="recipe">${esc(recipe())}</p>${state.parcel?.rehearsal?'<p class="recipe">和牛一起带来的：'+esc(lifeCowBrief(state.parcel))+' · 牛一句，我一句</p>':''}${state.parcel?'<p class="recipe">从生活里带来的音：'+state.parcel.notes.map(n=>n.midi===null?'·':({60:'1',62:'2',64:'3',65:'4',67:'5',69:'6',71:'7',72:'1̇'}[n.midi]||'♪')).join(' ')+'</p>':''}<p class="story-smallprint">这是一张本次体验的偏好记录，不是耳鸣改善或听力测试结果。偏好保存在本机，不会上传。</p></div><p>愿意的话，和身边的人说一句：<br>「我想在 ______ 的时候，听到 ______ 一点的声音。」</p><div class="summary-actions"><button id="downloadNote" class="story-action">带走这张小纸条</button><button id="returnMix" class="story-secondary">再调一小会儿</button><button id="startAgain" class="story-secondary">再走一遍小路</button></div><button class="facilitator-link" id="facilitator">主持人：看看收尾讨论</button><p id="downloadStatus" role="status" class="story-smallprint"></p></section>`);$('downloadNote').onclick=()=>{const text=['我的声音小纸条','我想保留：'+(state.notes.slice(0,2).filter(Boolean).join('，')||'留一点空白'),'想放回的日常：'+(state.notes[2]||state.dailyScene||'还没决定'),recipe(),state.parcel?'名曲底曲：'+state.parcel.theme:'',state.parcel?'小曲简谱：'+state.parcel.notes.map(n=>n.midi===null?'·':({60:'1',62:'2',64:'3',65:'4',67:'5',69:'6',71:'7',72:'1̇'}[n.midi]||'♪')).join(' '):'',state.parcel?'每音拍数：'+state.parcel.notes.map(n=>n.beats).join(' '):'','这是一张声音偏好记录，不是耳鸣改善或听力测试结果。'].join('\n');const localized=window.DewLanguage?.current==='en'?window.DewLanguage.translate(text):text;const url=URL.createObjectURL(new Blob([localized],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='我的声音小纸条.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('downloadStatus').textContent='小纸条已交给浏览器下载。'};$('returnMix').onclick=()=>go('play',stages.length-1);$('startAgain').onclick=()=>go('welcome');$('facilitator').onclick=facilitator}
+function facilitator(){$('guideContent').innerHTML=`<h2>同一句小曲，走过三段体验。</h2><p>建议 20–30 分钟，可由主持人按现场状态缩短或延长。没有强制停留时间，两人搭档或独自体验都可以。</p><ol><li><b>日常玉盘 · 从具体生活生成小曲（约 5–8 分钟）</b><br>让参与者试着捏一下，也试试停手。问：「刚才哪一下，你愿意多留一会儿？」</li><li><b>和牛合奏 · 试伴奏、轮流接奏、弹今天的心情（约 4–6 分钟）</b><br>先选伴奏，再让牛先来、参与者接一句，最后选今天的场景与声音偏好。可以一键接奏，也可以直接去下一小段，不必弹完四轮。问：「哪种陪伴方式，你想带到下一段？」</li><li><b>调配 · 偏好协商（约 6–8 分钟）</b><br>两版保留同一段实际旋律。两人轮换调配者与聆听者，先复述需求；盲听后讨论差异，不判断谁对。最后把偏好写成一句话。</li></ol><p>观察的是能否自在停手、说出偏好、听见彼此的不同。不要把互动次数、弹对多少或自述变化当作疗效。</p><p>声音保持个人舒适水平，随时能暂停或选择无声参与。这是声音探索与交流活动，不替代专业诊疗。</p><p>设计边界参考：<a href="https://www.nidcd.nih.gov/health/tinnitus" target="_blank" rel="noopener">NIDCD 耳鸣说明</a>、<a href="https://www.healthquality.va.gov/guidelines/CD/tinnitus/" target="_blank" rel="noopener">VA/DoD 耳鸣指南</a>。这些资料不能证明本游戏具有治疗效果。</p>`;$('guideDialog').showModal()}
+function render(){if($('journeySetup').open)$('journeySetup').close();route=parse();storyCleanup();storyCleanup=()=>{};const playing=route.kind==='play';$('journeyStory').hidden=playing;$('journeyPlay').hidden=!playing;document.querySelectorAll('#journeySteps li').forEach((li,i)=>{li.classList.toggle('passed',state.started&&i<route.index);if(state.started&&i===route.index&&route.kind!=='welcome')li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});document.title=playing?stages[route.index].name+' · 露间工作坊':'露间 · 一条慢慢走的声音小路';if(!playing){retire();if(route.kind==='welcome')welcome();else if(route.kind==='end')ending();else between(route.index)}else{clearTimeout(retireTimer);$('journeyPrompt').textContent=route.index===0&&state.selectedAtWelcome?'在选好的场景里玩一小段，把曲子带去和牛合奏。':stages[route.index].prompt;$('journeyBack').textContent=route.index===0?'回到出发页':'回看上一段';$('journeyNext').textContent=route.index===stages.length-1?'收好自己的声音小纸条':(route.index===0?gardenNextLabel():(['下一段：和牛一人一句','下一段：今天的心情','把合奏和心情带去调配'][state.parcel?.rehearsal?.step||0]));frame(route.index)}$('journeyStatus').textContent=playing?'现在来到'+stages[route.index].name:'给这一段留一点空白。'}
+$('journeyNext').onclick=()=>{if(route.index===1){$('scene').querySelector('iframe')?.contentWindow?.postMessage({type:'dew-workshop',action:'cow-next'},location.origin);return}if(route.index===0&&needsComposition()){$('scene').querySelector('iframe')?.contentWindow?.postMessage({type:'dew-workshop',action:'compose'},location.origin);return}go(route.index===stages.length-1?'end':'between',route.index)};$('journeyBack').onclick=()=>{if(route.index===1&&(state.parcel?.rehearsal?.step||0)>0){$('scene').querySelector('iframe')?.contentWindow?.postMessage({type:'dew-workshop',action:'cow-back'},location.origin);return}route.index===0?go('welcome'):go('between',route.index-1)};$('journeyRest').onclick=()=>{pause();$('restDialog').showModal()};$('restReturn').onclick=()=>$('restDialog').close();$('journeyGuide').onclick=()=>{$('guideContent').innerHTML=`<p class="story-kicker">${esc(stages[route.index].purpose)}</p><h2>${esc(stages[route.index].name)}</h2><p>${esc(stages[route.index].guide)}</p><p>想停就停，没有完成门槛。</p>`;$('guideDialog').showModal()};$('guideClose').onclick=()=>$('guideDialog').close();
+window.addEventListener('hashchange',render);window.addEventListener('pagehide',pause);window.addEventListener('message',e=>{const f=$('scene').querySelector('iframe');if(e.origin!==location.origin||e.source!==f?.contentWindow||e.data?.type!=='dew-workshop')return;if(e.data.event==='ready'){if(route.index===1&&state.parcel&&!state.parcel.rehearsal){const preferences=state.notes.slice(0,2).join('，');state.parcel.rehearsal=lifeRehearsal({soft:preferences.includes('轻'),slow:preferences.includes('慢'),space:preferences.includes('空白')});save()}f.contentWindow.postMessage({type:'dew-workshop',action:'parcel',value:state.parcel},location.origin)}if((e.data.event==='cow-progress'||e.data.event==='cow-done')&&route.index===1&&lifeValidate(e.data.value)){
+ const p=e.data.value;p.rehearsal=lifeRehearsal(p.rehearsal);state.parcel=p;state.dailyScene=p.scene;state.notes[2]=p.scene;state.mixStarted=false;save();$('journeyNext').textContent=['下一段：和牛一人一句','下一段：今天的心情','把合奏和心情带去调配'][p.rehearsal.step];
+ if(e.data.event==='cow-done'&&p.rehearsal.ready)go('between',1);
+ }if(e.data.event==='parcel'){const p=e.data.value;if(p&&typeof p.mode==='string'&&['kitchen','downstairs','shade','court','book','window','water'].includes(p.mode)&&Array.isArray(p.notes)&&p.notes.length>0&&p.notes.length<=128&&p.notes.every(n=>(n.midi===null||Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72)&&Number.isFinite(n.beats)&&n.beats>=.5&&n.beats<=2)){state.parcel=p;if(route.index===0)$('journeyNext').textContent=gardenNextLabel();state.dailyScene=p.scene;state.notes[2]=p.scene;state.mixStarted=false;save()}}if(e.data.event==='daily-scene'&&['树荫下','厨房里','球场旁','楼下','书架间','窗边','水面上'].includes(e.data.value)){state.dailyScene=e.data.value;save()}if(e.data.event==='instrument'&&['piano','violin'].includes(e.data.value)){state.instrument=e.data.value;save()}});document.addEventListener('workshop:mix-result',e=>{state.result=e.detail;save();$('journeyFootnote').textContent='两版已揭晓，想聊一聊或收好小纸条都可以。'});
 render();

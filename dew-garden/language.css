@@ -45,3 +45,5 @@ dialog > .dew-language {
     padding-block-start: 2.8rem;
   }
 }
+
+.dew-language{background:#fff!important;color:#222!important;border:0!important;border-bottom:1px solid #555!important;border-radius:0!important;box-shadow:none!important}.dew-language:hover{background:#f5f5f5!important}

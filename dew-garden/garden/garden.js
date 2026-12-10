@@ -25,7 +25,7 @@ function initializeAudio(){
  for(let ch=0;ch<2;ch++){let a=impulse.getChannelData(ch);for(let i=0;i<length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.55))*.35}
  convolver.buffer=impulse;wet=makeBus(master,.19);convolver.connect(wet);
  for(const k of ['music','touch']){const send=makeBus(convolver,.24);channels[k].connect(send)}
- musicBus=makeBus(channels.music);nature('water');nature('wind');prepareSqueezeSounds();
+ musicBus=makeBus(channels.music);nature('water');nature('wind');prepareSqueezeSounds();prepareClaySounds();
 }
 function nature(kind){
  const n=ac.sampleRate*8,buffer=ac.createBuffer(1,n,ac.sampleRate),a=buffer.getChannelData(0);let brown=0;
@@ -38,7 +38,7 @@ function nature(kind){
  const lfo=ac.createOscillator(),depth=ac.createGain();lfo.frequency.value=kind==='wind'?.075:.31;depth.gain.value=kind==='wind'?.13:.04;lfo.connect(depth).connect(amplitude.gain);lfo.start();source.start();
 }
 function voice(midi,time,duration,bus,strength=.17,type=instrument){
- if(!ac)return null;time=Math.max(time,ac.currentTime+.005);
+ if(!ac)return null;const sampled=window.DewSamples?.play(ac,type,midi,time,duration,bus,strength);if(sampled){notes.push(sampled);setTimeout(()=>{notes=notes.filter(n=>n!==sampled)},Math.max(0,(sampled.end-ac.currentTime)*1000+100));return sampled}time=Math.max(time,ac.currentTime+.005);
  const envelope=ac.createGain(),tone=ac.createBiquadFilter();tone.type='lowpass';tone.frequency.value=type==='violin'?2700:3600;tone.Q.value=.4;
  tone.connect(envelope);envelope.connect(bus);
  const oscillators=[],attack=type==='violin'?.24:.012,release=type==='violin'?.55:1.15;

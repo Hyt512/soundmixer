@@ -9,7 +9,7 @@ drawPlate=function(time){
  c.fillStyle='#edf2e5';c.beginPath();c.ellipse(0,0,r*.86,ry*.81,0,0,Math.PI*2);c.fill();c.strokeStyle='#96a488';c.stroke();
  c.save();c.beginPath();c.ellipse(0,0,r*.84,ry*.79,0,0,Math.PI*2);c.clip();c.strokeStyle='#62795518';
  for(let i=0;i<5;i++){c.beginPath();for(let x=-r;x<=r;x+=8){const y=(i-2)*ry*.29+Math.sin(x*.022+i+(reduced?0:time*.23))*2;x===-r?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}c.restore();
- c.fillStyle='#748267';c.font='12px serif';c.textAlign='center';c.fillText(window.DewLanguage.translate('慢 慢 听'),0,ry*.60);c.restore();
+ c.fillStyle='#748267';c.font='12px serif';c.textAlign='center';c.fillText('慢 慢 听',0,ry*.60);c.restore();
 };
 drawLeaf=function(x,y,r,rotation,time){
  c.save();c.translate(x,y);c.rotate(rotation+(reduced?0:Math.sin(time*.3)*.018));c.scale(1,.6);c.strokeStyle='#6f805e';c.lineWidth=1.3;c.fillStyle='#edf1e5';

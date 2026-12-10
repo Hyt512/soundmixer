@@ -1,0 +1,94 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "id": "scene-kitchen",
+      "file": "scene-kitchen.webp",
+      "prompt": "Create a finished website illustration asset: a wide 4:3 everyday kitchen, drawn entirely by hand in clumsy expressive BLACK charcoal pencil on plain WHITE paper. Style: a child's charming observational sketch, wobbly uneven thick outlines, imperfect proportions and perspective, broken grainy pencil strokes, sparse messy crosshatching. Match a naive hand-drawn cow doodle: funny, loose and visibly hand-made, not clean vector line art. Show counter, wonky cabinets, a window, hanging pans, pot of soup, crooked small stool, one carrot, one mushroom and a sleepy kettle. Composition is a roomy full scene, objects near edges, a large blank central tabletop area for an interactive dish overlay, no text anywhere, no letters or numbers, no UI, no border, no color, no photographic elements, no gradients. Landscape raster illustration with mostly white negative space, distinct readable silhouettes, all objects fully in frame."
+    },
+    {
+      "id": "scene-downstairs",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-a4f2f4ff-16ce-4ca4-ac1a-ab3d4d42f420.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. Everyday scene downstairs outside a residential building: wonky apartment facade on the left, front door, two flower pots, mail box, a little bicycle, uneven pavement and a winding path. A small tree on the right. A few hand-drawn footprints along the path. Keep the central lower foreground mostly empty white for an interactive dish overlay. Cozy simple observational notebook drawing.",
+      "file": "scene-downstairs.webp"
+    },
+    {
+      "id": "scene-shade",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-7194f131-f2eb-43b6-a4bd-91c3aa38aadd.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. Everyday scene in the shade: a large leafy crooked tree on the LEFT, a park bench toward the RIGHT, a quiet person resting on the bench, a small book and thermos nearby, three falling leaves, a meandering little path. The lower middle foreground is mostly empty white for interactive overlays. Relaxed funny notebook pencil sketch.",
+      "file": "scene-shade.webp"
+    },
+    {
+      "id": "scene-court",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-ae0b4c79-b1e0-4f90-afc3-0b4ddb76ff22.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. Everyday scene beside a neighborhood basketball court: wonky basketball hoop and backboard on the RIGHT, simple chain link fence at the back, a bench with water bottle on the LEFT, one small basketball toward lower right, a bag leaning on bench, a little distant tree. Hand-drawn imperfect court lines, spacious empty white middle foreground for gameplay. Calm sideline feeling, no crowd.",
+      "file": "scene-court.webp"
+    },
+    {
+      "id": "scene-book",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-3c69fc2a-f891-4953-ac98-104527c08752.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. A quiet reading corner among tall crooked wooden bookshelves, book spines WITHOUT any lettering. An empty armchair at left, low table at right with an open book and a bookmark, little lamp, mug and a sleepy cat curled on a lower shelf. Frame the scene around a spacious blank lower middle floor area for an interactive dish. Warm funny everyday pencil notebook scene.",
+      "file": "scene-book.webp"
+    },
+    {
+      "id": "scene-window",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-f9598ecc-387e-4d78-bf79-19fd9d61b1e8.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. A quiet everyday window nook: crooked big open window, loose curtains, simple rooftops outside, a little potted plant on the sill, a small paper airplane mid-air to the right, a stool and a plain cup. Drawn by hand with strong irregular charcoal outlines, gently wonky perspective. Lower middle foreground blank white and spacious for interactive overlays.",
+      "file": "scene-window.webp"
+    },
+    {
+      "id": "scene-water",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-d7fe420f-eb42-45f5-8eaf-fd6d6ba771c0.png",
+      "prompt": "Finished raster website illustration, wide landscape 4:3, BLACK charcoal pencil on pure WHITE paper. Naive expressive hand-drawn doodle matching a clumsy cow sketch: irregular thick grainy outlines, broken strokes, skewed proportions and perspective, loose sparse crosshatching, charming and calm. Lots of white negative space. No color, no photo, no gradients, no polished vector, no UI, no text, no letters, no numerals, no watermark. Full subjects within frame. Quiet waterside afternoon: distant crooked low buildings reflected in a pond, a small rowboat by a wooden bank at left, reeds at right, one little duck, loosely hand-scribbled ripples, two hand drawn clouds. Keep the center and lower foreground mostly open white paper with a few loose water marks, so an interactive dish can sit there. Everything is drawn in black pencil, not a photo.",
+      "file": "scene-water.webp"
+    },
+    {
+      "id": "game-sprites",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-16d674d9-6fef-40ec-b627-5e43f91fae9a.png",
+      "prompt": "Black charcoal-pencil raster game art, loose clumsy cow-doodle style, wobbly irregular grainy strokes and sparse hand hatching, hand-made not vector. NO color, no photographic shading, no text, no labels, no numbers, no grid lines. True transparent background around the drawings, opaque white fill inside solid objects. A SQUARE sprite atlas with EXACTLY 4 columns and 4 rows, 16 isolated drawings centered in equal square cells. Every drawing stays inside the central 80% of its cell with transparent gutters, no drawing touches another cell. Read left to right, top to bottom: ROW ONE: small smooth round pearl; small striped pearl; small dark scribbled pearl; large intact crispy coated ball. ROW TWO: same large ball with one faint hand-drawn crack; same ball with several cracks; same ball with broken shell flaps; a flattened soft kneadable clay blob with pencil crosshatching. ROW THREE: empty oval shallow ceramic plate seen at a shallow angle; several loose oval water ripple rings; one irregular shell fragment; three short falling-motion pencil streaks. ROW FOUR: a small pressed dimple drawn with curved hatch marks; a touching fingertip hand gesture; a tiny knotted thread; two floating music notes. Keep silhouettes simple, read at small scale. Square canvas, strict 4-by-4 layout.",
+      "file": "game-sprites.webp"
+    },
+    {
+      "id": "prop-sprites",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-9893c5c9-a1cf-4f03-859a-17fd866b0cab.png",
+      "prompt": "Black charcoal-pencil raster game art, loose clumsy cow-doodle style, wobbly irregular grainy strokes and sparse hand hatching, hand-made not vector. NO color, no photographic shading, no text, no labels, no numbers, no grid lines. True transparent background around the drawings, opaque white fill inside solid objects. A SQUARE sprite atlas with EXACTLY 4 columns and 4 rows, 16 isolated everyday interaction doodles centered in equal square cells, each strictly within the middle 80% of its own cell with transparent gutters. Read left to right: ROW ONE: soup pot with a long spoon sticking out; a pair of shoe footprints; leafy twig; basketball. ROW TWO: open book with bookmark; paper airplane; water droplet above ripples; little sun. ROW THREE: fluffy cloud; crooked five-pointed star; flower on stem; grass sprig. ROW FOUR: small glass bottle; little upright piano; tiny seated person with dangling feet; simple headphones. Hand-drawn charcoal black outlines, white interior shapes, no color or clean vector. Square canvas and strict 4-by-4 layout.",
+      "file": "prop-sprites.webp"
+    },
+    {
+      "id": "paper-frame",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-d4ef4942-67f2-4b16-9c45-6325bc2eb184.png",
+      "prompt": "Black charcoal-pencil raster game art, loose clumsy cow-doodle style, wobbly irregular grainy strokes and sparse hand hatching, hand-made not vector. NO color, no photographic shading, no text, no labels, no numbers, no grid lines. True transparent background around the drawings, opaque white fill inside solid objects. One single empty WIDE rectangular frame drawn with charcoal pencil, width twice its height. Inconsistent thickness, slightly crooked hand-drawn edges and gently imperfect corners. Leave the entire interior and outside of the frame genuinely transparent. The frame follows the edge of the canvas with a small 3% margin. No illustration inside, no marks inside, no text, no second frame, no shadows. This is a raster nine-slice border image for website buttons and panels, so keep all four corners visible and edges connected.",
+      "file": "paper-frame.webp"
+    },
+    {
+      "id": "story-cup",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-53e10541-dbcc-40c9-bcd9-33d113a529fe.png",
+      "prompt": "A finished raster illustration in black charcoal pencil on plain white paper. Loose naive hand-drawn style like a clumsy funny cow doodle: grainy wobbly uneven thick lines, awkward charming proportions, sparse hand hatching, lots of white negative space. No color, no photo, no gradients, no polished vector, no text, no letters, no watermarks. Portrait composition for a website introduction: a tall wonky clear glass with a few big opaque pearls at the bottom, a long straw, tiny hand-drawn people sitting on the rim and pushing one pearl toward the glass, a little leaf and musical notes nearby. The glass and people are observational pencil doodles, not photorealistic. Keep everything fully in frame with broad white margins. This drawing will be placed next to readable website text, so do not draw any text.",
+      "file": "story-cup.webp"
+    },
+    {
+      "id": "story-mixer",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-4482c141-0c76-4f93-bd6e-90d6052b8b64.png",
+      "prompt": "A finished raster illustration in black charcoal pencil on plain white paper. Loose naive hand-drawn style like a clumsy funny cow doodle: grainy wobbly uneven thick lines, awkward charming proportions, sparse hand hatching, lots of white negative space. No color, no photo, no gradients, no polished vector, no text, no letters, no watermarks. Portrait composition for the transition to a music mixer: three wonky little glass bottles and one large cup on a small crooked tabletop, a simple piano keyboard strip, music note marks, a little open book and a plant, tiny hand-drawn people passing pearls between bottles. A music picnic, charming and quiet. Only hand-drawn charcoal lines, broad white margins, no words or numerals. All objects fully in frame.",
+      "file": "story-mixer.webp"
+    },
+    {
+      "id": "ui-sprites",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-7fce349f-4a48-40a9-bf80-0f9bc3e77034.png",
+      "prompt": "A finished raster illustration in black charcoal pencil on plain white paper. Loose naive hand-drawn style like a clumsy funny cow doodle: grainy wobbly uneven thick lines, awkward charming proportions, sparse hand hatching, lots of white negative space. No color, no photo, no gradients, no polished vector, no text, no letters, no watermarks. A SQUARE transparent UI sprite atlas with EXACTLY FOUR columns and FOUR rows, sixteen separate drawings centered in identical square cells with at least ten percent transparent gutters. NO paper background, genuinely transparent around each item. White fill inside solid objects. ROW ONE left to right: tall white piano key with wobbly charcoal border; tall black piano key with scribbly charcoal fill; empty hand-drawn circular selection ring; straight pencil slider line. ROW TWO: play triangle icon; pause icon with two charcoal bars; left pointing arrow; right pointing arrow. ROW THREE: crooked check mark; small musical note; a loose hand-drawn underlining swoosh; a curved thread. ROW FOUR: small paper envelope; plain sheet of paper with faint scribbled lines, no letters; a drawn hand pointer; hand-drawn empty oval speech bubble. Strict 4-by-4 sprite grid without visible grid lines or labels.",
+      "file": "ui-sprites.webp"
+    },
+    {
+      "id": "paper-texture",
+      "source": "C:\\Users\\22305\\.codex\\generated_images\\01a2365a-eb86-7470-a31e-80c718a5dc4d\\exec-99a8efae-d9e5-49f8-9325-594687256be1.png",
+      "prompt": "Create a seamless square raster texture of real plain WHITE drawing paper, subtly photographed flat but with NO lighting gradient and NO objects. Extremely faint random grey cellulose fibres and a very small number of tiny uneven hand-pencil specks, visually almost white. No border, no drawings, no text, no grid, no patterned dots, no color, no vignette. This is a quiet website paper background beneath charcoal pencil drawings, so the grain must be very light and low contrast. Square canvas.",
+      "file": "paper-texture.webp"
+    },
+    {
+      "id": "cover-cow-catching",
+      "file": "cover-cow-catching.webp",
+      "prompt": "Mode: built-in image_gen; reference: dew-garden/garden/sketch-cow.png\n\nUse the attached cow drawing as a STRICT visual style and character reference. Create one new finished website cover illustration, portrait 4:5 composition. The same funny wonky cow, with long angular legs, oversized drooping muzzle, tiny uneven dot eyes, asymmetric horns and loose broken black pen outlines, is catching falling round pearls in a shallow bowl held up by one bent front leg. Keep its character and the deliberately clumsy, spare hand-drawn linework extremely close to the reference: uneven shaky black ink, a few doubled strokes, white body, almost no shading, not polished vector art, not a cute rounded cartoon, not realistic. Show the whole cow and bowl, no cropped horns or feet. Five or six round pearls of different sizes fall from the upper right into the bowl; three pearls already rest inside. A few short handwritten movement ticks around the falling pearls, no music symbols required. Cow looks calmly absorbed and a little funny. Plain pure white background, no black background, no glow, no gradients, no scenery, no text, no lettering, no border, no cups, no tea, no straw, no people. Spacious composition with cow occupying lower two thirds, pearls above, generous whitespace in the upper left for live website captions. This is a raster image asset to replace a milk-tea cover illustration.\n",
+      "reference": "dew-garden/garden/sketch-cow.png"
+    }
+  ]
+}
