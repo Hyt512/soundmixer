@@ -72,3 +72,23 @@
 #setupChooseScene { font-weight: 700; }
 .setup-preview figcaption { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .setup-preview audio { display: block; width: 100%; }
+
+.workshop-shell #journeySteps button {
+  border: 0 !important;
+  border-image: none !important;
+  color: #555 !important;
+  padding: 3px 1px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.workshop-shell #journeySteps button[aria-current="step"] {
+  color: #222 !important;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+}
+.workshop-shell #journeySteps button:disabled {
+  color: #888 !important;
+  cursor: default;
+  text-decoration: none;
+  transform: none;
+}

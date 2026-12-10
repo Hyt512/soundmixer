@@ -2,7 +2,7 @@
 (()=>{'use strict';
 window.lifeRehearsal=value=>{
  const v=value||{};
- return{version:1,step:Number.isInteger(v.step)?Math.max(0,Math.min(2,v.step)):0,round:Number.isInteger(v.round)?Math.max(0,Math.min(4,v.round)):0,pattern:v.pattern===0?0:1,chordVoice:v.chordVoice===3?3:0,soft:!!v.soft,slow:!!v.slow,space:!!v.space,ready:!!v.ready};
+ return{version:1,step:Number.isInteger(v.step)?Math.max(0,Math.min(1,v.step)):0,round:Number.isInteger(v.round)?Math.max(0,Math.min(4,v.round)):0,pattern:v.pattern===0?0:1,chordVoice:v.chordVoice===3?3:0,soft:!!v.soft,slow:!!v.slow,space:!!v.space,ready:!!v.ready};
 };
 window.lifeCowSettings=p=>{const v=lifeRehearsal(p?.rehearsal);return{pattern:v.pattern,chordVoice:v.chordVoice,bpm:v.slow?52:p?.bpm||60,melody:v.soft?52:70,chords:v.soft?34:48,bass:v.soft?22:35}};
 window.lifeCowCall=(p,round=0)=>{
