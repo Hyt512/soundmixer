@@ -10,5 +10,5 @@ window.LIFE_MODES=[
 ];
 window.LIFE_TUNES_OLD=[{id:'star',name:'小星星 · 留一小句',bpm:66,notes:[60,60,67,67,69,69,67,65,65,64,64,62,62,60],lengths:[1,1,1,1,1,1,2,1,1,1,1,1,1,2]},{id:'joy',name:'欢乐颂 · 慢慢走',bpm:64,notes:[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62],lengths:[1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2]},{id:'field',name:'给今天的小调',bpm:60,notes:[60,64,67,64,62,60,64,67,69,67,64,60],lengths:[1,1,1,2,1,1,1,1,2,1,1,2]}];
 window.LIFE_TUNES=LIFE_REPERTOIRE.map(t=>({...t,notes:t.bars.flatMap(b=>b[1]).filter(n=>n!==null).map(n=>{n=Array.isArray(n)?Math.max(...n):n;while(n<60)n+=12;while(n>72)n-=12;return n}),lengths:[]}));
-window.lifeValidate=p=>p&&LIFE_MODES.some(m=>m.id===p.mode)&&typeof p.name==='string'&&Array.isArray(p.notes)&&p.notes.length>0&&p.notes.length<=128&&p.notes.every(n=>(Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72||n.midi===null)&&Number.isFinite(n.beats)&&n.beats>=.5&&n.beats<=2);
+window.lifeValidate=p=>p&&LIFE_MODES.some(m=>m.id===p.mode)&&typeof p.name==='string'&&Array.isArray(p.notes)&&p.notes.length>0&&p.notes.length<=128&&p.notes.every(n=>(Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72||n.midi===null)&&Number.isFinite(n.beats)&&n.beats>=.25&&n.beats<=2);
 })();

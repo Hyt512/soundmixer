@@ -22,7 +22,7 @@ round.preferred=round.preferred===1?1:0;round.chosen=round.chosen===1?1:0;
 const layerDefaults=(mix,i)=>({melody:70,chords:48,chordVoice:i?3:0,pattern:i?0:1,...mix});
 round.mixes=round.mixes.map(layerDefaults);
 function registerLifeMelody(p) {
-  if(!p||typeof p.name!=='string'||!Array.isArray(p.notes)||!p.notes.length||p.notes.length>128||!p.notes.every(n=>(n.midi===null||Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72)&&Number.isFinite(n.beats)&&n.beats>=.5&&n.beats<=2))return false;
+  if(!p||typeof p.name!=='string'||!Array.isArray(p.notes)||!p.notes.length||p.notes.length>128||!p.notes.every(n=>(n.midi===null||Number.isInteger(n.midi)&&n.midi>=60&&n.midi<=72)&&Number.isFinite(n.beats)&&n.beats>=.25&&n.beats<=2))return false;
   const sequence=p.rehearsal?.ready?window.lifeCowSequence(p):window.lifeSequence(p);tunes[3]=[p.name.slice(0,140),sequence.map(n=>n.midi),window.lifeBase(p).bars.map(b=>b[0]),1,sequence.map(n=>n.beats),sequence];return true;
 }
 if(round.workshopMelody){try{if(registerLifeMelody(round.workshopMelody))round.track=3}catch{round.track=0;round.step='request'}}

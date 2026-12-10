@@ -30,15 +30,45 @@ async function playScore(sequence,{onEnd,highlight=false}={}){
  }tick();
 }
 function bindLesson(notes=parcel.notes){document.dispatchEvent(new CustomEvent('workshop:melody',{detail:{...parcel,bpm:lifeCowSettings({...parcel,rehearsal:state}).bpm,notes}}))}
+function chooseSong(id){
+ const original=parcel.cowOriginal||parcel;
+ const tune=LIFE_TUNES.find(item=>item.id===id);
+ cancelAudio();
+ turn='idle';
+ state.round=0;
+ state.ready=false;
+ if(tune){
+  const notes=lifeCatchBars(tune).flatMap(([bass,pitches],bar)=>pitches.map((pitch,index)=>{
+   let midi=Array.isArray(pitch)?Math.max(...pitch):pitch;
+   if(midi!==null){
+    while(midi<60)midi+=12;
+    while(midi>72)midi-=12;
+   }
+   return {midi,beats:tune.step,bar:bar+1,...(index===0?{
+    bass,chord:lifeHarmonyFor(tune.id,bass),harmonyBeats:pitches.length*tune.step
+   }:{})};
+  }));
+  parcel={...parcel,cowOriginal:original,name:tune.name,theme:tune.name,baseId:tune.id,bpm:tune.bpm,notes};
+ }else{
+  parcel={...original,mode:parcel.mode,scene:parcel.scene};
+ }
+ bindLesson(state.step===1?lifeCowReply(parcel,0):parcel.notes);
+ emit();
+ render();
+ q('cowSong').focus();
+}
+
 function render(){if(!parcel)return;const step=state.step;window.workshopPianoGain=state.soft?.75:1;const bpm=lifeCowSettings({...parcel,rehearsal:state}).bpm;q('lessonTempo').value=bpm;q('lessonTempoOut').textContent=bpm+' 拍 / 分';
  const heads=titles.map((text,i)=>`<li ${i===step?'aria-current="step"':''}>${text}</li>`).join('');
+ const songSelect=`<label>曲目 <select id="cowSong"><option value="">日常玉盘的小曲</option>${LIFE_TUNES.map(item=>`<option value="${item.id}" ${parcel.cowOriginal&&item.id===parcel.baseId?'selected':''}>${escape(item.name)}</option>`).join('')}</select></label>`;
  let body='';
- if(step===0)body=`<p>给刚捏好的小曲，找一个舒服的伴奏。</p><p class="cow-compare-hint">先单独听一小节伴奏，再轻轻加入旋律。分解：逐颗短弹；长和弦：同时铺开。</p><div class="cow-actions"><button data-pattern="1" aria-pressed="${state.pattern===1}">流动的分解和弦 · 逐颗短弹</button><button data-pattern="0" aria-pressed="${state.pattern===0}">铺开的长和弦 · 同时延续</button><label>伴奏音色 <select id="cowChordVoice"><option value="0" ${state.chordVoice===0?'selected':''}>钢琴</option><option value="3" ${state.chordVoice===3?'selected':''}>弦乐</option></select></label><button id="cowListen" class="cow-primary">${active&&turn==='preview'?'Ⅱ 暂停试听':'▶ 试听这个伴奏'}</button></div>`;
- if(step===1)body=`<p class="cow-task" id="cowTurn" role="status">${turn==='cow'?'牛在弹。听完这一句，会自动开始跟弹。':turn==='you'?(active?'正在帮你弹这一句。':'轮到你：按下方亮起的琴键，谱子会等你。'):state.round===4?'四句都接好啦。点右下角，去弹今天的心情。':'先点「牛先弹」，下一句会自动进入跟弹。'}</p><div class="cow-actions"><span class="cow-round">第 ${Math.min(4,state.round+1)} / 4 轮</span>${turn==='you'?'<span class="cow-key-cue">↓ 跟着下方亮起的琴键弹</span>':`<button id="cowCall" class="cow-primary" ${turn==='cow'?'disabled':''}>${turn==='cow'?'♪ 牛在弹…':state.round===4?'再合奏一遍':'▶ 牛先弹 → 我来跟弹'}</button>`}<details class="cow-help"><summary>想直接弹，或需要帮忙？</summary>${turn==='you'?'<button id="cowReply">从这一句重新跟弹</button>':'<button id="cowDirect">接一句，直接跟弹</button>'}<button id="cowAuto" ${turn==='cow'||state.round===4||active?'disabled':''}>帮我弹这一句</button></details></div>`;
+ if(step===0)body=`<p>选一首想弹的曲子，再试试伴奏。</p><p class="cow-compare-hint">先单独听一小节伴奏，再轻轻加入旋律。分解：逐颗短弹；长和弦：同时铺开。</p><div class="cow-actions">${songSelect}<button data-pattern="1" aria-pressed="${state.pattern===1}">流动的分解和弦 · 逐颗短弹</button><button data-pattern="0" aria-pressed="${state.pattern===0}">铺开的长和弦 · 同时延续</button><label>伴奏音色 <select id="cowChordVoice"><option value="0" ${state.chordVoice===0?'selected':''}>钢琴</option><option value="3" ${state.chordVoice===3?'selected':''}>弦乐</option></select></label><button id="cowListen" class="cow-primary">${active&&turn==='preview'?'Ⅱ 暂停试听':'▶ 试听这个伴奏'}</button></div>`;
+ if(step===1)body=`<p class="cow-task" id="cowTurn" role="status">${turn==='cow'?'牛在弹。听完这一句，会自动开始跟弹。':turn==='you'?(active?'正在帮你弹这一句。':'轮到你：按下方亮起的琴键，谱子会等你。'):state.round===4?'四句都接好啦。点右下角，去弹今天的心情。':'先点「牛先弹」，下一句会自动进入跟弹。'}</p><div class="cow-actions">${songSelect}<span class="cow-round">第 ${Math.min(4,state.round+1)} / 4 轮</span>${turn==='you'?'<span class="cow-key-cue">↓ 跟着下方亮起的琴键弹</span>':`<button id="cowCall" class="cow-primary" ${turn==='cow'?'disabled':''}>${turn==='cow'?'♪ 牛在弹…':state.round===4?'再合奏一遍':'▶ 牛先弹 → 我来跟弹'}</button>`}<details class="cow-help"><summary>想直接弹，或需要帮忙？</summary>${turn==='you'?'<button id="cowReply">从这一句重新跟弹</button>':'<button id="cowDirect">接一句，直接跟弹</button>'}<button id="cowAuto" ${turn==='cow'||state.round===4||active?'disabled':''}>帮我弹这一句</button></details></div>`;
 
- if(step===2)body=`<p>把刚才的合奏，放回今天想待的地方。</p><div class="cow-actions"><label>今天的场景 <select id="cowScene">${LIFE_MODES.map(m=>`<option value="${m.id}" ${parcel.mode===m.id?'selected':''}>${escape(m.name)}</option>`).join('')}</select></label><button data-mood="soft" aria-pressed="${state.soft}">轻一点</button><button data-mood="slow" aria-pressed="${state.slow}">慢一点</button><button data-mood="space" aria-pressed="${state.space}">多留一点空白</button><button id="cowListen" class="cow-primary">${active&&turn==='preview'?'Ⅱ 暂停试听':'▶ 试听今天这一版'}</button></div>`;
+ if(step===2)body=`<p>把刚才的合奏，放回今天想待的地方。</p><div class="cow-actions">${songSelect}<label>今天的场景 <select id="cowScene">${LIFE_MODES.map(m=>`<option value="${m.id}" ${parcel.mode===m.id?'selected':''}>${escape(m.name)}</option>`).join('')}</select></label><button data-mood="soft" aria-pressed="${state.soft}">轻一点</button><button data-mood="slow" aria-pressed="${state.slow}">慢一点</button><button data-mood="space" aria-pressed="${state.space}">多留一点空白</button><button id="cowListen" class="cow-primary">${active&&turn==='preview'?'Ⅱ 暂停试听':'▶ 试听今天这一版'}</button></div>`;
  bar.innerHTML=`<ol class="cow-substeps" aria-label="和牛合奏的三小段">${heads}</ol>${body}<div class="cow-carry"><button id="cowChat" type="button">听听牛怎么说</button><span id="cowCarry">${escape(lifeCowBrief({...parcel,rehearsal:state}))}</span><button id="cowPrevious" hidden>← 上一小段</button><button id="cowNext" hidden>${step===0?'带着伴奏，轮流弹一句 →':step===1?'把合奏放回今天 →':'把合奏和心情带去调配 →'}</button></div>`;
  bar.append(legacy);
+ q('cowSong').onchange=event=>chooseSong(event.target.value);
  bar.querySelectorAll('[data-pattern]').forEach(b=>b.onclick=()=>{state.pattern=+b.dataset.pattern;emit();render();audition()});
  bar.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{state[b.dataset.mood]=!state[b.dataset.mood];emit();render();audition()});
  if(q('cowChordVoice'))q('cowChordVoice').onchange=()=>{state.chordVoice=+q('cowChordVoice').value;emit();audition();q('cowCarry').textContent=lifeCowBrief({...parcel,rehearsal:state})};

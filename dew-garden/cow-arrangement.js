@@ -9,7 +9,10 @@ window.lifeCowCall=(p,round=0)=>{
  const t=lifeBase(p),[bass,notes]=t.bars[round%Math.min(4,t.bars.length)];
  return notes.map((midi,i)=>({midi,beats:t.step,...(i===0?{bass,chord:lifeHarmonyFor(t.id,bass),harmonyBeats:notes.length*t.step}:{}),part:'cow'}));
 };
-window.lifeCowReply=(p,round=0)=>p.notes.slice(round*16,round*16+16).map(n=>({...n,part:'you',...(n.chord?{harmonyBeats:4}:{})}));
+window.lifeCowReply=(p,round=0)=>{
+ const notes=p.cowOriginal?p.notes.filter(n=>n.bar===round+1):p.notes.slice(round*16,round*16+16);
+ return notes.map(n=>({...n,part:'you',...(n.chord?{harmonyBeats:n.harmonyBeats??4}:{})}));
+};
 window.lifeCowSequence=p=>{
  const v=lifeRehearsal(p?.rehearsal),sequence=[];
  for(let i=0;i<4;i++){sequence.push(...lifeCowCall(p,i),{midi:null,beats:v.space?2:.5,part:'breath'},...lifeCowReply(p,i));if(v.space)sequence.push({midi:null,beats:2,part:'breath'})}
