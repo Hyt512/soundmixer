@@ -8,7 +8,7 @@
   padding: .38rem .75rem;
   background: #f6f5ec;
   color: #243d35;
-  font: 600 .82rem/1.35 system-ui, sans-serif;
+  font: 600 calc(.82rem + 4pt)/1.35 system-ui, sans-serif;
   letter-spacing: normal;
   cursor: pointer;
 }
@@ -17,14 +17,14 @@
   outline-offset: 3px;
 }
 body:has(> #dew-language) > header {
-  padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
+  padding-inline-end: max(8.5rem, calc(env(safe-area-inset-right) + 7.5rem));
 }
 :root[lang="en"] {
   --lesson-next-label: "Next";
 }
 body:has(> #dew-language) .scene > header,
 body:has(> #dew-language) #stringGarden > header {
-  padding-inline-end: max(7rem, calc(env(safe-area-inset-right) + 6rem));
+  padding-inline-end: max(8.5rem, calc(env(safe-area-inset-right) + 7.5rem));
 }
 
 dialog > .dew-language {
@@ -42,7 +42,7 @@ dialog > .dew-language {
 @media (max-width: 580px) {
   body.workshop-shell:has(> #dew-language) > header {
     padding-inline-end: 1rem;
-    padding-block-start: 2.8rem;
+    padding-block-start: 3.6rem;
   }
 }
 
